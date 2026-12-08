@@ -1,95 +1,81 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>xsornz — Fullstack Dev (allegedly)</title>
-  <meta name="description" content="Portfolio of xsornz, a fullstack developer who turns caffeine into questionable but working code." />
+  <title>xsornz ? fullstack developer</title>
+  <meta name="description" content="Portfolio of xsornz, a fullstack developer who builds thoughtful web things with a slightly mischievous streak." />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #111110;
-      --bg2: #191917;
-      --ink: #f2efe9;
-      --muted: #a8a7a1;
-      --pink: #d8c7a8;   /* warm sand accent */
-      --cyan: #b7c4bc;   /* muted sage */
-      --lime: #ddd6c8;   /* stone */
-      --violet: #9a958f; /* warm gray */
-      --card: rgba(255,255,255,0.045);
-      --stroke: rgba(255,255,255,0.12);
+      --paper: #f5f1e8;
+      --paper-warm: #efe9dd;
+      --ink: #1e1d1a;
+      --ink-muted: #5f5d58;
+      --ink-faint: #7a7771;
+      --moss: #5f7668;
+      --moss-soft: #dfe7e1;
+      --sand: #d8ccb8;
+      --line: #d9d3c8;
+      --line-strong: #bfb8aa;
+      --card: #fbf8f2;
+      --danger: #a86a5a;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
     body {
-      font-family: 'Space Grotesk', system-ui, -apple-system, sans-serif;
-      background: var(--bg);
+      font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
+      background: var(--paper);
       color: var(--ink);
       overflow-x: hidden;
-      cursor: none;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0.035;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
     }
     a { color: inherit; text-decoration: none; }
-    /* Custom cursor */
-    .cursor {
-      width: 18px; height: 18px;
-      border: 2px solid var(--cyan);
-      border-radius: 50%;
-      position: fixed; top: 0; left: 0;
-      pointer-events: none; z-index: 9999;
-      transform: translate(-50%, -50%);
-      transition: width .2s, height .2s, background .2s, border-color .2s;
-      mix-blend-mode: difference;
-    }
-    .cursor.grow {
-      width: 46px; height: 46px;
-      background: rgba(174,184,177,0.15);
-      border-color: var(--pink);
-    }
-    .cursor-dot {
-      width: 5px; height: 5px;
-      background: var(--pink);
-      border-radius: 50%;
-      position: fixed; top: 0; left: 0;
-      pointer-events: none; z-index: 10000;
-      transform: translate(-50%, -50%);
-    }
-    @media (pointer: coarse) {
-      body { cursor: auto; }
-      .cursor, .cursor-dot { display: none; }
-    }
+    img { max-width: 100%; display: block; }
 
-    /* Three.js canvas */
+    /* Canvas sits behind content but over paper */
     #bg-canvas {
       position: fixed;
       top: 0; left: 0;
       width: 100%; height: 100%;
       z-index: 0;
       display: block;
+      pointer-events: none;
     }
 
-    /* Layout */
     .page { position: relative; z-index: 2; }
-    .container {
-      width: min(1120px, calc(100% - 48px));
+    .wrap {
+      width: min(1180px, calc(100% - 56px));
       margin: 0 auto;
     }
 
-    /* Nav */
+    /* Header */
     header {
       position: fixed;
       top: 0; left: 0; width: 100%;
       z-index: 50;
-      padding: 18px 0;
-      transition: background .3s, backdrop-filter .3s, padding .3s;
+      padding: 22px 0;
+      transition: background .3s, border-color .3s, padding .3s;
+      border-bottom: 1px solid transparent;
     }
     header.scrolled {
-      background: rgba(10,10,18,0.55);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border-bottom: 1px solid rgba(255,255,255,0.06);
-      padding: 14px 0;
+      background: rgba(245,241,232,0.88);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom-color: var(--line);
+      padding: 16px 0;
     }
     .nav {
       display: flex;
@@ -98,1130 +84,830 @@
       gap: 24px;
     }
     .logo {
-      font-weight: 700;
-      font-size: 1.4rem;
-      letter-spacing: -0.02em;
+      font-family: 'DM Mono', monospace;
+      font-size: 1rem;
+      font-weight: 500;
+      letter-spacing: -0.01em;
       display: inline-flex;
       align-items: center;
       gap: 10px;
     }
-    .logo-badge {
-      display: inline-block;
-      width: 10px; height: 10px;
-      background: var(--lime);
+    .logo-mark {
+      width: 9px; height: 9px;
+      background: var(--moss);
       border-radius: 50%;
-      box-shadow: 0 0 14px var(--lime);
-      animation: pulse 1.6s infinite;
+      display: inline-block;
+      position: relative;
     }
-    @keyframes pulse {
-      0%,100% { transform: scale(1); opacity: 1; }
-      50% { transform: scale(1.7); opacity: 0.4; }
+    .logo-mark::after {
+      content: '';
+      position: absolute;
+      inset: -4px;
+      border-radius: 50%;
+      border: 1px solid rgba(95,118,104,0.35);
+      animation: ping 2.4s ease-out infinite;
+    }
+    @keyframes ping {
+      0% { transform: scale(0.8); opacity: 0.8; }
+      100% { transform: scale(2.4); opacity: 0; }
     }
     .nav-links {
       display: flex;
       gap: 28px;
       list-style: none;
-      font-size: 0.95rem;
-      color: var(--muted);
+      font-size: 0.92rem;
+      color: var(--ink-muted);
     }
     .nav-links a {
-      position: relative;
-      transition: color .25s;
       padding: 4px 0;
+      border-bottom: 1px solid transparent;
+      transition: color .2s, border-color .2s;
     }
-    .nav-links a:hover { color: var(--ink); }
-    .nav-links a::after {
-      content: '';
-      position: absolute;
-      left: 0; bottom: -4px;
-      width: 100%; height: 2px;
-      background: linear-gradient(90deg, var(--pink), var(--cyan));
-      transform: scaleX(0);
-      transform-origin: left;
-      transition: transform .25s;
+    .nav-links a:hover {
+      color: var(--ink);
+      border-bottom-color: var(--ink);
     }
-    .nav-links a:hover::after { transform: scaleX(1); }
-    .nav-cta {
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 0.85rem;
-      padding: 10px 18px;
-      border: 1px solid var(--stroke);
+    .nav-note {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      padding: 10px 16px;
+      border: 1px solid var(--line);
       border-radius: 999px;
-      background: rgba(255,255,255,0.04);
-      transition: all .25s;
+      background: rgba(251,248,242,0.7);
       white-space: nowrap;
     }
-    .nav-cta:hover {
-      background: var(--ink);
-      color: #0a0a12;
-      transform: translateY(-2px);
-    }
+    .nav-note span { color: var(--moss); }
     .menu-btn {
       display: none;
       background: none;
-      border: 1px solid var(--stroke);
+      border: 1px solid var(--line-strong);
       color: var(--ink);
       width: 44px; height: 44px;
-      border-radius: 10px;
-      font-size: 1.2rem;
+      border-radius: 8px;
+      font-size: 1.1rem;
       cursor: pointer;
+      font-family: inherit;
     }
 
     /* Hero */
     .hero {
       min-height: 100vh;
       display: flex;
-      align-items: center;
-      padding-top: 120px;
-      padding-bottom: 60px;
+      align-items: flex-end;
+      padding: 140px 0 72px;
       position: relative;
     }
-    .hero-grid {
+    .hero-layout {
       display: grid;
-      grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
-      gap: 32px;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      gap: 24px;
       align-items: end;
+      width: 100%;
     }
-    .eyebrow {
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 0.9rem;
-      color: var(--cyan);
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      margin-bottom: 20px;
-      display: inline-flex;
+    .hero-copy { max-width: 760px; padding-bottom: 10px; }
+    .kicker {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+      margin-bottom: 28px;
+      display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 14px;
+      flex-wrap: wrap;
     }
-    .eyebrow::before {
-      content: '';
-      width: 32px; height: 1px;
-      background: var(--cyan);
+    .kicker-line {
+      width: 28px;
+      height: 1px;
+      background: var(--ink-muted);
+      flex-shrink: 0;
+    }
+    .kicker em {
+      font-style: normal;
+      color: var(--moss);
     }
     .hero h1 {
-      font-size: clamp(3.4rem, 9vw, 7.8rem);
-      line-height: 0.92;
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-size: clamp(4.2rem, 11vw, 8.8rem);
+      line-height: 0.88;
       letter-spacing: -0.04em;
+      font-weight: 400;
       margin-bottom: 28px;
-      font-weight: 700;
-    }
-    .glitch {
-      position: relative;
-      display: inline-block;
       color: var(--ink);
-      text-shadow: 0 0 40px rgba(143,138,132,0.25);
     }
-    .glitch .accent {
-      background: linear-gradient(120deg, #efe7d8, #cfc6b8, #aeb8b1);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-      background-size: 180% 180%;
-      animation: gradientShift 10s ease infinite;
+    .hero h1 .italic {
+      font-style: italic;
+      color: #5a5955;
+      margin-left: 0.08em;
     }
-    @keyframes gradientShift {
-      0% { background-position: 0% 50%; }
-      50% { background-position: 100% 50%; }
-      100% { background-position: 0% 50%; }
+    .hero-role {
+      font-size: clamp(1.05rem, 2.1vw, 1.35rem);
+      line-height: 1.7;
+      color: #3f3d3a;
+      max-width: 620px;
+      margin-bottom: 10px;
     }
-    .hero .lead {
-      font-size: clamp(1.05rem, 2.2vw, 1.35rem);
-      color: #d8d8ea;
-      max-width: 640px;
-      line-height: 1.75;
-      margin-bottom: 14px;
+    .hero-role .aside {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.84em;
+      color: var(--ink-muted);
     }
-    .hero .lead .wink {
-      color: var(--pink);
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 0.95em;
-    }
-    .hero .sub {
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 0.9rem;
-      color: var(--muted);
-      margin-bottom: 36px;
-      min-height: 1.5em;
+    .hero-sub {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.84rem;
+      color: var(--ink-muted);
+      margin-bottom: 34px;
+      min-height: 1.6em;
     }
     .typing-caret {
       display: inline-block;
-      width: 10px;
-      height: 1.1em;
-      background: var(--lime);
+      width: 8px;
+      height: 1.05em;
+      background: var(--moss);
       vertical-align: text-bottom;
       margin-left: 4px;
-      animation: blink 0.9s steps(1) infinite;
+      animation: blink 1s steps(1) infinite;
     }
     @keyframes blink { 50% { opacity: 0; } }
-
     .hero-actions {
       display: flex;
       flex-wrap: wrap;
-      gap: 16px;
+      gap: 14px;
       align-items: center;
     }
     .btn {
       display: inline-flex;
       align-items: center;
       gap: 10px;
-      padding: 16px 28px;
-      border-radius: 14px;
-      font-weight: 700;
-      font-size: 0.98rem;
+      padding: 15px 26px;
+      border-radius: 6px;
+      font-size: 0.94rem;
+      font-weight: 500;
       border: 1px solid transparent;
-      transition: transform .25s, box-shadow .25s, background .25s, color .25s;
+      transition: transform .22s, background .22s, border-color .22s, color .22s;
       cursor: pointer;
       font-family: inherit;
     }
     .btn-primary {
-      background: #e7e1d6;
-      color: #141412;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.22);
+      background: var(--ink);
+      color: var(--paper);
     }
     .btn-primary:hover {
-      transform: translateY(-3px) rotate(-1deg);
-      box-shadow: 0 16px 40px rgba(0,0,0,0.28);
-      background: #f2ede4;
+      transform: translateY(-2px);
+      background: #343330;
     }
     .btn-ghost {
-      background: rgba(255,255,255,0.04);
-      border-color: var(--stroke);
+      background: transparent;
+      border-color: var(--line-strong);
       color: var(--ink);
     }
     .btn-ghost:hover {
-      transform: translateY(-3px) rotate(1deg);
-      border-color: var(--cyan);
-      color: var(--cyan);
+      transform: translateY(-2px);
+      border-color: var(--ink);
+      background: rgba(30,29,26,0.03);
     }
 
     .hero-side {
       justify-self: end;
-      text-align: right;
-      padding-bottom: 20px;
+      width: min(100%, 380px);
+      padding-bottom: 18px;
     }
-    .status-card {
-      display: inline-block;
-      text-align: left;
-      background: rgba(18,18,31,0.7);
-      border: 1px solid var(--stroke);
-      border-radius: 20px;
-      padding: 24px 28px;
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      max-width: 340px;
-      box-shadow: 0 20px 60px rgba(0,0,0,0.35);
-      transform: rotate(2deg);
-      transition: transform .3s;
+    .desk-note {
+      background: rgba(251,248,242,0.78);
+      border: 1px solid var(--line);
+      padding: 24px 24px 20px;
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      box-shadow: 0 8px 30px rgba(30,29,26,0.04);
     }
-    .status-card:hover { transform: rotate(0deg) scale(1.02); }
-    .status-card .label {
-      font-family: 'IBM Plex Mono', monospace;
+    .desk-note-title {
+      font-family: 'DM Mono', monospace;
       font-size: 0.72rem;
-      color: var(--muted);
-      text-transform: uppercase;
-      letter-spacing: 0.14em;
-      margin-bottom: 14px;
-    }
-    .status-row {
+      color: var(--ink-muted);
+      margin-bottom: 16px;
       display: flex;
       justify-content: space-between;
       gap: 16px;
-      padding: 8px 0;
-      font-size: 0.9rem;
-      border-bottom: 1px dashed rgba(255,255,255,0.08);
     }
-    .status-row:last-child { border-bottom: none; padding-bottom: 0; }
-    .status-row .k { color: var(--muted); }
-    .status-row .v { color: var(--ink); font-weight: 500; }
-    .status-row .v.green { color: var(--lime); }
-    .status-row .v.pink { color: var(--pink); }
+    .desk-note-title .live {
+      color: var(--moss);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .desk-note-title .live::before {
+      content: '';
+      width: 6px; height: 6px;
+      background: var(--moss);
+      border-radius: 50%;
+    }
+    .note-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 9px 0;
+      border-bottom: 1px solid #e3ddd1;
+      font-size: 0.9rem;
+    }
+    .note-row:last-of-type { border-bottom: none; }
+    .note-row .k { color: var(--ink-muted); }
+    .note-row .v { color: var(--ink); font-weight: 500; text-align: right; }
+    .note-row .v.moss { color: var(--moss); }
+    .note-row .v.rust { color: var(--danger); }
+    .note-foot {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid #e3ddd1;
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+      line-height: 1.7;
+    }
+    .note-foot button {
+      background: none;
+      border: none;
+      padding: 0;
+      margin: 0;
+      font: inherit;
+      color: var(--ink);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      cursor: pointer;
+    }
 
-    .scroll-hint {
+    .scroll-cue {
       position: absolute;
-      left: 24px;
+      left: 28px;
       bottom: 28px;
-      font-family: 'IBM Plex Mono', monospace;
+      font-family: 'DM Mono', monospace;
       font-size: 0.72rem;
-      color: var(--muted);
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      writing-mode: vertical-rl;
-      transform: rotate(180deg);
+      color: var(--ink-muted);
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 12px;
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+      letter-spacing: 0.08em;
     }
-    .scroll-hint .line {
-      width: 1px; height: 50px;
-      background: linear-gradient(to bottom, var(--pink), transparent);
-      animation: scrollLine 1.8s ease-in-out infinite;
+    .scroll-cue .tick {
+      width: 1px; height: 42px;
+      background: linear-gradient(to bottom, var(--moss), transparent);
+      animation: drop 1.8s ease-in-out infinite;
     }
-    @keyframes scrollLine {
+    @keyframes drop {
       0% { transform: scaleY(0); transform-origin: top; opacity: 0; }
       40% { opacity: 1; }
       100% { transform: scaleY(1); transform-origin: top; opacity: 0; }
     }
-  </style>
-</head>
-<body>
-  <div class="cursor" id="cursor"></div>
-  <div class="cursor-dot" id="cursorDot"></div>
-  <canvas id="bg-canvas"></canvas>
-
-  <div class="page">
-    <header id="header">
-      <div class="container nav">
-        <a class="logo hoverable" href="#top">
-          <span class="logo-badge"></span>
-          xsornz<span style="color:var(--pink)">.</span>
-        </a>
-        <button class="menu-btn" id="menuBtn" aria-label="Toggle menu" aria-expanded="false">☰</button>
-        <ul class="nav-links" id="navLinks">
-          <li><a class="hoverable" href="#about">about</a></li>
-          <li><a class="hoverable" href="#skills">skills</a></li>
-          <li><a class="hoverable" href="#projects">projects</a></li>
-          <li><a class="hoverable" href="#contact">contact</a></li>
-        </ul>
-        <a class="nav-cta hoverable" href="#contact">hire me (pls)</a>
-      </div>
-    </header>
-
-    <main id="top">
-      <!-- HERO -->
-      <section class="hero">
-        <div class="container hero-grid">
-          <div class="hero-copy">
-            <p class="eyebrow">fullstack developer / professional googler</p>
-            <h1 class="glitch">
-              <span class="accent">xsornz</span><br/>
-              <span style="font-size:0.52em; color:#d6d6ea; letter-spacing:-0.02em;">builds stuff.</span>
-            </h1>
-            <p class="lead">
-              I turn ☕ caffeine into fullstack products that actually work.
-              <span class="wink">(most of the time.)</span>
-            </p>
-            <p class="sub"><span id="typed"></span><span class="typing-caret"></span></p>
-            <div class="hero-actions">
-              <a class="btn btn-primary hoverable" href="#projects">See my work ↓</a>
-              <a class="btn btn-ghost hoverable" href="#about">Who is this guy?</a>
-            </div>
-          </div>
-          <div class="hero-side">
-            <div class="status-card">
-              <p class="label">// live status</p>
-              <div class="status-row">
-                <span class="k">mood</span>
-                <span class="v" id="moodText">shipping 🚀</span>
-              </div>
-              <div class="status-row">
-                <span class="k">bugs created</span>
-                <span class="v pink" id="bugCount">0</span>
-              </div>
-              <div class="status-row">
-                <span class="k">bugs fixed</span>
-                <span class="v green" id="fixCount">0</span>
-              </div>
-              <div class="status-row">
-                <span class="k">available for work</span>
-                <span class="v green">yes, feed me</span>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="scroll-hint" aria-hidden="true">
-          <span class="line"></span>
-          <span>scroll</span>
-        </div>
-      </section>
-      <!-- MARQUEE -->
-      <div class="marquee" aria-hidden="true">
-        <div class="marquee-track" id="marqueeTrack">
-          <span>FULLSTACK WIZARD</span>
-          <span class="star">✦</span>
-          <span>PIXEL PUSHER</span>
-          <span class="star">✦</span>
-          <span>BUG WHISPERER</span>
-          <span class="star">✦</span>
-          <span>API SOMMELIER</span>
-          <span class="star">✦</span>
-          <span>CONSOLE.LOG ENTHUSIAST</span>
-          <span class="star">✦</span>
-          <span>FULLSTACK WIZARD</span>
-          <span class="star">✦</span>
-          <span>PIXEL PUSHER</span>
-          <span class="star">✦</span>
-          <span>BUG WHISPERER</span>
-          <span class="star">✦</span>
-          <span>API SOMMELIER</span>
-          <span class="star">✦</span>
-          <span>CONSOLE.LOG ENTHUSIAST</span>
-          <span class="star">✦</span>
-        </div>
-      </div>
-      <!-- ABOUT -->
-      <section class="section" id="about">
-        <div class="container">
-          <div class="section-head reveal">
-            <p class="section-tag">01 / about</p>
-            <h2 class="section-title">A human. <span class="stroke">Probably.</span></h2>
-          </div>
-          <div class="about-grid">
-            <div class="about-text reveal">
-              <p class="big">
-                Hey, I'm <span class="hl">xsornz</span> — a fullstack dev who likes building
-                things that look good, feel smooth, and don't catch fire in production.
-              </p>
-              <p>
-                I live somewhere between a pretty UI and a slightly-scary backend.
-                Frontend, backend, databases, deployments — I poke all of it with a stick
-                until it behaves. My design philosophy is simple: make it useful, make it fast,
-                and give it a tiny bit of personality so people remember it.
-              </p>
-              <p>
-                When I'm not coding, I'm probably refactoring something that was already working,
-                naming variables <code>final_final_v2_REAL.js</code>, or explaining to a rubber duck
-                why my code should work.
-              </p>
-              <div class="about-pills">
-                <span class="pill">📍 Planet Earth (mostly)</span>
-                <span class="pill">🧠 Fullstack brain</span>
-                <span class="pill">🎮 Gamer energy</span>
-                <span class="pill">🍜 Powered by noodles</span>
-              </div>
-            </div>
-            <div class="about-card reveal">
-              <div class="terminal">
-                <div class="terminal-bar">
-                  <span class="dot red"></span>
-                  <span class="dot yellow"></span>
-                  <span class="dot green"></span>
-                  <span class="terminal-title">xsornz@dev:~</span>
-                </div>
-                <div class="terminal-body">
-                  <p><span class="prompt">$</span> cat about.json</p>
-                  <pre class="json">{
-  <span class="jk">"name"</span>: <span class="js">"xsornz"</span>,
-  <span class="jk">"role"</span>: <span class="js">"Fullstack Developer"</span>,
-  <span class="jk">"loves"</span>: [<span class="js">"clean UI"</span>, <span class="js">"clever APIs"</span>, <span class="js">"dumb jokes"</span>],
-  <span class="jk">"hates"</span>: [<span class="js">"CSS centering"</span>, <span class="js">"it works on my machine"</span>],
-  <span class="jk">"superpower"</span>: <span class="js">"turning chaos into features"</span>,
-  <span class="jk">"currently"</span>: <span class="js">"building cool stuff"</span>
-}</pre>
-                  <p><span class="prompt">$</span> <span class="caret-block"></span></p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-      <!-- SKILLS -->
-      <section class="section section-alt" id="skills">
-        <div class="container">
-          <div class="section-head reveal">
-            <p class="section-tag">02 / skills</p>
-            <h2 class="section-title">My toolbox. <span class="stroke">No, I won't fix your printer.</span></h2>
-            <p class="section-lead">A dangerously random mix of things I've used to make computers do my bidding.</p>
-          </div>
-          <div class="skills-grid">
-            <div class="skill-group reveal">
-              <div class="skill-group-head">
-                <span class="skill-icon">🎨</span>
-                <h3>Frontend</h3>
-              </div>
-              <p class="skill-note">Making pixels behave (against their will).</p>
-              <div class="tags">
-                <span class="tag hoverable">HTML/CSS</span>
-                <span class="tag hoverable">JavaScript</span>
-                <span class="tag hoverable">TypeScript</span>
-                <span class="tag hoverable">React</span>
-                <span class="tag hoverable">Next.js</span>
-                <span class="tag hoverable">Tailwind</span>
-                <span class="tag hoverable">Three.js</span>
-              </div>
-            </div>
-            <div class="skill-group reveal">
-              <div class="skill-group-head">
-                <span class="skill-icon">🧪</span>
-                <h3>Backend</h3>
-              </div>
-              <p class="skill-note">Where the real magic (and bugs) happen.</p>
-              <div class="tags">
-                <span class="tag hoverable">Node.js</span>
-                <span class="tag hoverable">Express</span>
-                <span class="tag hoverable">REST APIs</span>
-                <span class="tag hoverable">PostgreSQL</span>
-                <span class="tag hoverable">MongoDB</span>
-                <span class="tag hoverable">Auth</span>
-                <span class="tag hoverable">WebSockets</span>
-              </div>
-            </div>
-            <div class="skill-group reveal">
-              <div class="skill-group-head">
-                <span class="skill-icon">🛠️</span>
-                <h3>Tools &amp; Chaos</h3>
-              </div>
-              <p class="skill-note">The stuff that keeps the ship floating.</p>
-              <div class="tags">
-                <span class="tag hoverable">Git</span>
-                <span class="tag hoverable">Docker</span>
-                <span class="tag hoverable">Linux</span>
-                <span class="tag hoverable">CI/CD</span>
-                <span class="tag hoverable">Figma</span>
-                <span class="tag hoverable">Vercel</span>
-                <span class="tag hoverable">Coffee</span>
-              </div>
-            </div>
-          </div>
-          <p class="skills-foot reveal">* skill levels are measured in "how many Stack Overflow tabs I need open"</p>
-        </div>
-      </section>
-      <!-- PROJECTS -->
-      <section class="section" id="projects">
-        <div class="container">
-          <div class="section-head reveal">
-            <p class="section-tag">03 / projects</p>
-            <h2 class="section-title">Things I built <span class="stroke">instead of sleeping.</span></h2>
-            <p class="section-lead">A few projects with personality. (Real or "real in my heart" — both count.)</p>
-          </div>
-          <div class="projects-grid">
-            <article class="project-card reveal hoverable">
-              <div class="project-top">
-                <span class="project-num">001</span>
-                <span class="project-arrow">↗</span>
-              </div>
-              <div class="project-emoji">🛒</div>
-              <h3>ShopTillYouDrop</h3>
-              <p>An e-commerce app so smooth your wallet cries. Cart, checkout, auth, the whole drama.</p>
-              <div class="project-tags">
-                <span>React</span><span>Node.js</span><span>MongoDB</span>
-              </div>
-            </article>
-            <article class="project-card reveal hoverable">
-              <div class="project-top">
-                <span class="project-num">002</span>
-                <span class="project-arrow">↗</span>
-              </div>
-              <div class="project-emoji">💬</div>
-              <h3>YapApp</h3>
-              <p>Real-time chat for people who have too much to say. WebSockets doing the heavy lifting.</p>
-              <div class="project-tags">
-                <span>Next.js</span><span>WebSocket</span><span>Postgres</span>
-              </div>
-            </article>
-            <article class="project-card reveal hoverable">
-              <div class="project-top">
-                <span class="project-num">003</span>
-                <span class="project-arrow">↗</span>
-              </div>
-              <div class="project-emoji">📊</div>
-              <h3>DashBored</h3>
-              <p>A dashboard that makes boring numbers look sexy. Charts, filters, and zero yawns.</p>
-              <div class="project-tags">
-                <span>TypeScript</span><span>REST API</span><span>Charts</span>
-              </div>
-            </article>
-          </div>
-          <div class="projects-note reveal">
-            <p>Want the real repos? <a class="inline-link hoverable" href="#contact">Poke me below</a> and I'll pretend to be professional.</p>
-          </div>
-        </div>
-      </section>
-      <!-- FUN / STATS -->
-      <section class="section section-alt">
-        <div class="container">
-          <div class="fun-banner reveal">
-            <div class="fun-item">
-              <span class="fun-num" data-target="99">0</span><span class="fun-suffix">%</span>
-              <p>powered by vibes</p>
-            </div>
-            <div class="fun-item">
-              <span class="fun-num" data-target="404">0</span><span class="fun-suffix"></span>
-              <p>sleep schedule not found</p>
-            </div>
-            <div class="fun-item">
-              <span class="fun-num" data-target="1">0</span><span class="fun-suffix">M+</span>
-              <p>console.logs shipped</p>
-            </div>
-            <div class="fun-item">
-              <span class="fun-num" data-target="0">0</span><span class="fun-suffix"></span>
-              <p>printers fixed</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- CONTACT -->
-      <section class="section" id="contact">
-        <div class="container contact-wrap">
-          <div class="section-head reveal">
-            <p class="section-tag">04 / contact</p>
-            <h2 class="section-title">Let's build something <span class="stroke">unreasonably cool.</span></h2>
-            <p class="section-lead">Got a project, an idea, or a bug you want to blame on someone? I'm your guy.</p>
-          </div>
-          <div class="contact-card reveal">
-            <div class="contact-left">
-              <p class="contact-big">Slide into my inbox <span class="hand">👇</span></p>
-              <p class="contact-sub">I reply faster than I fix merge conflicts. (That's a promise. Mostly.)</p>
-              <div class="contact-links">
-                <a class="contact-link hoverable" id="emailLink" href="mailto:hello@xsornz.dev">
-                  <span class="contact-link-icon">✉</span>
-                  <span class="contact-link-text">
-                    <span class="cl-label">email</span>
-                    <span class="cl-value" id="emailText">hello@xsornz.dev</span>
-                  </span>
-                  <span class="cl-arrow">→</span>
-                </a>
-                <a class="contact-link hoverable" href="https://github.com/xsornz" target="_blank" rel="noopener noreferrer">
-                  <span class="contact-link-icon">⌘</span>
-                  <span class="contact-link-text">
-                    <span class="cl-label">github</span>
-                    <span class="cl-value">github.com/xsornz</span>
-                  </span>
-                  <span class="cl-arrow">→</span>
-                </a>
-              </div>
-            </div>
-            <div class="contact-right">
-              <button class="big-copy-btn hoverable" id="copyEmailBtn" type="button">
-                <span class="big-copy-label">Click to copy email</span>
-                <span class="big-copy-value">hello@xsornz.dev</span>
-                <span class="big-copy-hint" id="copyHint">no carrier pigeons required</span>
-              </button>
-            </div>
-          </div>
-        </div>
-      </section>
-    </main>
-
-    <footer class="footer">
-      <div class="container footer-inner">
-        <p class="footer-left">© <span id="year"></span> xsornz. Hand-crafted with chaos &amp; caffeine.</p>
-        <p class="footer-right">no pixels were harmed <span class="tiny">(ok maybe a few)</span></p>
-      </div>
-    </footer>
-  </div>
-  <style>
-    /* Marquee */
-    .marquee {
-      border-top: 1px solid var(--stroke);
-      border-bottom: 1px solid var(--stroke);
-      background: rgba(255,255,255,0.02);
-      padding: 18px 0;
-      overflow: hidden;
-      position: relative;
-      z-index: 2;
-    }
-    .marquee-track {
-      display: flex;
-      align-items: center;
-      gap: 28px;
-      white-space: nowrap;
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 0.85rem;
-      letter-spacing: 0.16em;
-      color: #d0d0e6;
-      animation: marquee 28s linear infinite;
-      width: max-content;
-    }
-    .marquee:hover .marquee-track { animation-play-state: paused; }
-    .marquee .star { color: var(--pink); font-size: 1rem; }
-    @keyframes marquee {
-      from { transform: translateX(0); }
-      to { transform: translateX(-50%); }
-    }
 
     /* Sections */
     .section {
-      padding: 110px 0;
+      padding: 104px 0;
       position: relative;
     }
-    .section-alt {
-      background: linear-gradient(180deg, rgba(255,255,255,0.015), rgba(255,255,255,0.0));
+    .section-border { border-top: 1px solid var(--line); }
+    .section-head {
+      display: grid;
+      grid-template-columns: minmax(0, 280px) minmax(0, 1fr);
+      gap: 40px;
+      margin-bottom: 44px;
+      align-items: start;
     }
-    .section-head { margin-bottom: 48px; max-width: 760px; }
-    .section-tag {
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 0.8rem;
-      color: var(--pink);
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      margin-bottom: 16px;
+    .section-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding-top: 10px;
+    }
+    .section-label::before {
+      content: '';
+      width: 18px;
+      height: 1px;
+      background: var(--ink-muted);
     }
     .section-title {
-      font-size: clamp(2rem, 5vw, 3.6rem);
-      line-height: 1.05;
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-size: clamp(2.2rem, 5.2vw, 4.1rem);
+      line-height: 1.02;
       letter-spacing: -0.03em;
-      margin-bottom: 16px;
+      font-weight: 400;
+      max-width: 820px;
     }
-    .section-title .stroke {
-      color: transparent;
-      -webkit-text-stroke: 1px #bdb8ae;
-      text-stroke: 1px #bdb8ae;
+    .section-title em {
+      font-style: italic;
+      color: #66645f;
     }
-    .section-lead {
-      color: var(--muted);
-      font-size: 1.05rem;
-      line-height: 1.8;
+    .section-intro {
+      margin-top: 18px;
+      color: var(--ink-muted);
+      font-size: 1rem;
+      line-height: 1.85;
       max-width: 640px;
     }
 
     /* About */
-    .about-grid {
+    .about-layout {
       display: grid;
-      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
-      gap: 40px;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
+      gap: 56px;
       align-items: start;
     }
     .about-text p {
-      color: #d6d6e8;
+      font-size: 1.06rem;
       line-height: 1.9;
-      margin-bottom: 18px;
-      font-size: 1.02rem;
+      color: #3f3d3a;
+      margin-bottom: 20px;
+      max-width: 640px;
     }
-    .about-text .big {
-      font-size: 1.25rem;
+    .about-text p strong {
+      font-weight: 500;
       color: var(--ink);
-      line-height: 1.8;
     }
-    .about-text .hl { color: var(--cyan); font-weight: 700; }
+    .about-text .pull {
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-size: 1.7rem;
+      line-height: 1.45;
+      color: var(--ink);
+      margin-bottom: 24px;
+      max-width: 620px;
+    }
     .about-text code {
-      font-family: 'IBM Plex Mono', monospace;
-      background: rgba(255,255,255,0.08);
-      padding: 2px 8px;
-      border-radius: 6px;
-      font-size: 0.9em;
-      color: var(--lime);
+      font-family: 'DM Mono', monospace;
+      font-size: 0.86em;
+      background: #ece7dc;
+      padding: 2px 7px;
+      border-radius: 4px;
+      color: #4f4d49;
     }
-    .about-pills {
+    .about-facts {
+      margin-top: 28px;
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 26px;
-    }
-    .pill {
-      padding: 10px 16px;
-      background: rgba(255,255,255,0.05);
-      border: 1px solid var(--stroke);
-      border-radius: 999px;
-      font-size: 0.86rem;
-      color: #e6e6f4;
-    }
-
-    /* Terminal */
-    .terminal {
-      background: #141422;
-      border: 1px solid var(--stroke);
-      border-radius: 18px;
-      overflow: hidden;
-      box-shadow: 0 24px 70px rgba(0,0,0,0.35);
-      transform: rotate(-1.5deg);
-      transition: transform .3s;
-    }
-    .terminal:hover { transform: rotate(0deg) translateY(-4px); }
-    .terminal-bar {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      padding: 14px 16px;
-      background: rgba(255,255,255,0.04);
-      border-bottom: 1px solid rgba(255,255,255,0.06);
-    }
-    .terminal-bar .dot { width: 12px; height: 12px; border-radius: 50%; }
-    .terminal-bar .red { background: #c9a9a2; }
-    .terminal-bar .yellow { background: #d6c79a; }
-    .terminal-bar .green { background: #9aaa92; }
-    .terminal-title {
-      margin-left: 10px;
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 0.75rem;
-      color: var(--muted);
-    }
-    .terminal-body {
-      padding: 24px;
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 0.84rem;
-      line-height: 1.9;
-      color: #d8d8ea;
-      overflow-x: auto;
-    }
-    .terminal-body .prompt { color: var(--lime); margin-right: 8px; }
-    .terminal-body .json { margin: 10px 0 16px; white-space: pre-wrap; color: #cfd0ea; }
-    .jk { color: #b8c7cf; }
-    .js { color: #d8c9a8; }
-    .caret-block {
-      display: inline-block;
-      width: 9px; height: 1.1em;
-      background: var(--lime);
-      vertical-align: text-bottom;
-      animation: blink 0.9s steps(1) infinite;
-    }
-  </style>
-  <style>
-    /* Skills */
-    .skills-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 24px;
-    }
-    .skill-group {
-      background: var(--card);
-      border: 1px solid var(--stroke);
-      border-radius: 22px;
-      padding: 28px;
-      backdrop-filter: blur(6px);
-      transition: transform .3s, border-color .3s, box-shadow .3s;
-    }
-    .skill-group:hover {
-      transform: translateY(-8px);
-      border-color: rgba(174,184,177,0.35);
-      box-shadow: 0 20px 50px rgba(0,0,0,0.25);
-    }
-    .skill-group-head {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 10px;
-    }
-    .skill-icon { font-size: 1.6rem; }
-    .skill-group h3 { font-size: 1.3rem; letter-spacing: -0.01em; }
-    .skill-note {
-      color: var(--muted);
-      font-size: 0.9rem;
-      margin-bottom: 20px;
-      line-height: 1.6;
-      min-height: 2.8em;
-    }
-    .tags { display: flex; flex-wrap: wrap; gap: 10px; }
-    .tag {
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 0.74rem;
-      padding: 9px 12px;
-      border-radius: 10px;
-      background: rgba(255,255,255,0.05);
-      border: 1px solid rgba(255,255,255,0.08);
-      color: #e2e2f2;
-      transition: all .2s;
-    }
-    .tag:hover {
-      background: rgba(174,184,177,0.12);
-      border-color: rgba(174,184,177,0.4);
-      color: var(--cyan);
-      transform: translateY(-3px) rotate(-2deg);
-    }
-    .skills-foot {
-      margin-top: 28px;
-      font-family: 'IBM Plex Mono', monospace;
+      gap: 10px 18px;
+      font-family: 'DM Mono', monospace;
       font-size: 0.78rem;
-      color: #8e8ea8;
+      color: var(--ink-muted);
     }
-
-    /* Projects */
-    .projects-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 24px;
+    .about-facts span {
+      padding-bottom: 4px;
+      border-bottom: 1px solid #d8d2c7;
     }
-    .project-card {
-      background: linear-gradient(180deg, rgba(255,255,255,0.07), rgba(255,255,255,0.03));
-      border: 1px solid var(--stroke);
-      border-radius: 24px;
+    .note-card {
+      background: var(--card);
+      border: 1px solid var(--line);
       padding: 28px;
-      min-height: 280px;
+      position: relative;
+    }
+    .note-card::before {
+      content: 'working notes';
+      position: absolute;
+      top: -10px;
+      left: 20px;
+      background: var(--paper);
+      padding: 0 10px;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.7rem;
+      color: var(--ink-muted);
+      letter-spacing: 0.03em;
+    }
+    .note-list {
+      list-style: none;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.82rem;
+      line-height: 1.9;
+      color: #4a4845;
+    }
+    .note-list li {
+      padding: 10px 0;
+      border-bottom: 1px dashed #ddd7cb;
+      display: grid;
+      grid-template-columns: 110px 1fr;
+      gap: 16px;
+    }
+    .note-list li:last-child { border-bottom: none; padding-bottom: 0; }
+    .note-list .nk { color: var(--ink-muted); }
+    .note-list .nv { color: var(--ink); }
+    .note-list .nv.good { color: var(--moss); }
+    .note-aside {
+      margin-top: 18px;
+      font-size: 0.92rem;
+      line-height: 1.75;
+      color: var(--ink-muted);
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+    }
+    .note-aside em { color: var(--ink); font-style: italic; font-family: 'Instrument Serif', Georgia, serif; font-size: 1.1em; }
+
+    /* Work */
+    .work-list {
       display: flex;
       flex-direction: column;
-      transition: transform .35s, border-color .35s, box-shadow .35s;
-      position: relative;
-      overflow: hidden;
     }
-    .project-card::before {
-      content: '';
-      position: absolute;
-      top: -40%; left: -20%;
-      width: 200px; height: 200px;
-      background: radial-gradient(circle, rgba(216,199,168,0.18), transparent 70%);
-      opacity: 0;
-      transition: opacity .35s;
-      pointer-events: none;
+    .work-item {
+      display: grid;
+      grid-template-columns: 72px minmax(0, 0.9fr) minmax(0, 1.1fr) auto;
+      gap: 24px;
+      padding: 28px 0;
+      border-bottom: 1px solid var(--line);
+      align-items: start;
+      transition: background .25s, padding-left .25s, padding-right .25s, margin .25s;
     }
-    .project-card:hover {
-      transform: translateY(-10px) rotate(-0.5deg);
-      border-color: rgba(216,199,168,0.35);
-      box-shadow: 0 24px 60px rgba(0,0,0,0.3);
+    .work-item:first-child { border-top: 1px solid var(--line); }
+    .work-item:hover {
+      background: rgba(251,248,242,0.7);
+      padding-left: 16px;
+      padding-right: 16px;
+      margin-left: -16px;
+      margin-right: -16px;
     }
-    .project-card:hover::before { opacity: 1; }
-    .project-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      margin-bottom: 24px;
+    .work-index {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      padding-top: 6px;
     }
-    .project-num {
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 0.75rem;
-      color: var(--muted);
-      letter-spacing: 0.1em;
-    }
-    .project-arrow {
-      width: 38px; height: 38px;
-      border-radius: 50%;
-      border: 1px solid var(--stroke);
-      display: flex; align-items: center; justify-content: center;
-      font-size: 1rem;
-      color: var(--muted);
-      transition: all .25s;
-    }
-    .project-card:hover .project-arrow {
-      background: var(--pink);
-      color: #0a0a12;
-      border-color: var(--pink);
-      transform: rotate(15deg);
-    }
-    .project-emoji { font-size: 2.2rem; margin-bottom: 16px; }
-    .project-card h3 {
-      font-size: 1.5rem;
-      margin-bottom: 12px;
+    .work-name {
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-size: 2rem;
+      line-height: 1.1;
       letter-spacing: -0.02em;
+      font-weight: 400;
     }
-    .project-card p {
-      color: #cfcfe2;
-      line-height: 1.75;
-      font-size: 0.95rem;
-      margin-bottom: 20px;
-      flex-grow: 1;
+    .work-name span {
+      display: block;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      margin-top: 10px;
+      letter-spacing: 0;
     }
-    .project-tags {
+    .work-desc {
+      color: var(--ink-muted);
+      line-height: 1.8;
+      font-size: 0.96rem;
+      max-width: 520px;
+      padding-top: 4px;
+    }
+    .work-meta {
+      text-align: right;
+      padding-top: 6px;
+    }
+    .work-tags {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
+      justify-content: flex-end;
+      max-width: 220px;
     }
-    .project-tags span {
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 0.68rem;
-      padding: 6px 10px;
-      border-radius: 999px;
-      background: rgba(174,184,177,0.08);
-      color: #cfd8d2;
-      border: 1px solid rgba(174,184,177,0.16);
+    .work-tags span {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.7rem;
+      color: var(--ink-muted);
+      padding: 5px 0;
+      border-bottom: 1px solid #d8d2c7;
     }
-    .projects-note {
-      margin-top: 32px;
-      color: var(--muted);
-      font-size: 0.96rem;
+    .work-foot {
+      margin-top: 28px;
+      font-size: 0.92rem;
+      color: var(--ink-muted);
     }
-    .inline-link {
-      color: var(--cyan);
+    .work-foot a {
+      color: var(--ink);
       text-decoration: underline;
       text-underline-offset: 4px;
+      text-decoration-color: var(--line-strong);
+    }
+    .work-foot a:hover { text-decoration-color: var(--ink); }
+
+    /* Capabilities */
+    .cap-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+    .cap-col {
+      padding: 28px 32px 28px 0;
+      margin-right: 32px;
+      border-right: 1px solid var(--line);
+    }
+    .cap-col:last-child {
+      border-right: none;
+      margin-right: 0;
+      padding-right: 0;
+      padding-left: 32px;
+    }
+    .cap-col:nth-child(2) {
+      padding-left: 32px;
+      padding-right: 32px;
+    }
+    .cap-name {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      margin-bottom: 18px;
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+    }
+    .cap-name strong {
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-size: 1.7rem;
+      font-weight: 400;
+      color: var(--ink);
+      letter-spacing: -0.02em;
+    }
+    .cap-desc {
+      color: var(--ink-muted);
+      font-size: 0.92rem;
+      line-height: 1.75;
+      margin-bottom: 20px;
+      max-width: 300px;
+    }
+    .cap-list {
+      list-style: none;
+    }
+    .cap-list li {
+      padding: 9px 0;
+      border-bottom: 1px solid #e5dfd4;
+      font-size: 0.9rem;
+      color: #3f3d3a;
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+    }
+    .cap-list li:last-child { border-bottom: none; }
+    .cap-list li::before {
+      content: '';
+      width: 12px;
+      height: 1px;
+      background: var(--moss);
+      flex-shrink: 0;
+      position: relative;
+      top: -0.25em;
     }
 
-    /* Fun banner */
-    .fun-banner {
+    /* Small stats strip */
+    .stat-strip {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 24px;
-      padding: 10px 0;
+      padding: 44px 0;
+      border-bottom: 1px solid var(--line);
     }
-    .fun-item {
-      text-align: center;
-      padding: 24px 10px;
-    }
-    .fun-num {
-      font-size: clamp(2.4rem, 5vw, 3.8rem);
-      font-weight: 700;
+    .stat { padding-right: 20px; }
+    .stat-value {
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-size: 2.6rem;
       line-height: 1;
-      letter-spacing: -0.03em;
-      color: #e7e1d6;
+      color: var(--ink);
+      letter-spacing: -0.02em;
+      margin-bottom: 10px;
     }
-    .fun-suffix {
-      font-size: clamp(1.4rem, 3vw, 2rem);
-      font-weight: 700;
-      color: #bfb7a8;
+    .stat-value span {
+      font-size: 0.65em;
+      color: var(--ink-muted);
       margin-left: 2px;
     }
-    .fun-item p {
-      margin-top: 12px;
-      color: var(--muted);
-      font-size: 0.9rem;
-      line-height: 1.5;
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 0.75rem;
-      letter-spacing: 0.02em;
+    .stat-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+      line-height: 1.7;
     }
-  </style>
-  <style>
+
     /* Contact */
-    .contact-card {
+    .contact-layout {
       display: grid;
       grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
-      gap: 32px;
-      background: linear-gradient(135deg, rgba(255,255,255,0.05), rgba(255,255,255,0.02));
-      border: 1px solid var(--stroke);
-      border-radius: 28px;
-      padding: 36px;
-      align-items: stretch;
+      gap: 56px;
+      align-items: start;
     }
-    .contact-big {
-      font-size: 1.8rem;
-      font-weight: 700;
-      margin-bottom: 10px;
-      letter-spacing: -0.02em;
-    }
-    .contact-big .hand { display: inline-block; animation: point 1s ease-in-out infinite; }
-    @keyframes point {
-      0%,100% { transform: translateY(0); }
-      50% { transform: translateY(6px); }
-    }
-    .contact-sub {
-      color: var(--muted);
-      line-height: 1.8;
+    .contact-lead {
+      font-size: 1.05rem;
+      line-height: 1.9;
+      color: #3f3d3a;
+      max-width: 480px;
       margin-bottom: 28px;
-      max-width: 420px;
     }
-    .contact-links { display: flex; flex-direction: column; gap: 14px; }
+    .contact-lead .small-joke {
+      color: var(--ink-muted);
+      font-family: 'DM Mono', monospace;
+      font-size: 0.84em;
+    }
+    .contact-links {
+      display: flex;
+      flex-direction: column;
+    }
     .contact-link {
+      display: grid;
+      grid-template-columns: 90px 1fr auto;
+      gap: 16px;
+      align-items: baseline;
+      padding: 18px 0;
+      border-bottom: 1px solid var(--line);
+      transition: padding-left .2s, color .2s;
+    }
+    .contact-link:first-child { border-top: 1px solid var(--line); }
+    .contact-link:hover { padding-left: 6px; }
+    .contact-link .cl-type {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.74rem;
+      color: var(--ink-muted);
+    }
+    .contact-link .cl-val {
+      font-size: 1rem;
+      color: var(--ink);
+      word-break: break-word;
+    }
+    .contact-link .cl-arrow {
+      color: var(--ink-muted);
+      font-size: 0.9rem;
+      transition: transform .2s, color .2s;
+    }
+    .contact-link:hover .cl-arrow { transform: translateX(4px); color: var(--ink); }
+    .copy-block {
+      background: var(--card);
+      border: 1px solid var(--line);
+      padding: 28px;
+    }
+    .copy-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+      margin-bottom: 14px;
+    }
+    .copy-email {
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-size: clamp(1.6rem, 3.2vw, 2.4rem);
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      margin-bottom: 22px;
+      word-break: break-word;
+    }
+    .copy-actions {
       display: flex;
       align-items: center;
       gap: 16px;
-      padding: 16px 18px;
-      background: rgba(10,10,18,0.45);
-      border: 1px solid rgba(255,255,255,0.1);
-      border-radius: 16px;
-      transition: all .25s;
+      flex-wrap: wrap;
     }
-    .contact-link:hover {
-      transform: translateX(6px);
-      border-color: rgba(174,184,177,0.4);
-      background: rgba(174,184,177,0.06);
-    }
-    .contact-link-icon {
-      width: 44px; height: 44px;
-      border-radius: 12px;
-      background: rgba(255,255,255,0.06);
-      display: flex; align-items: center; justify-content: center;
-      font-size: 1.1rem;
-      color: var(--cyan);
-      flex-shrink: 0;
-    }
-    .contact-link-text { display: flex; flex-direction: column; min-width: 0; }
-    .cl-label {
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 0.68rem;
-      color: var(--muted);
-      text-transform: uppercase;
-      letter-spacing: 0.12em;
-      margin-bottom: 4px;
-    }
-    .cl-value { font-size: 0.96rem; color: var(--ink); word-break: break-word; }
-    .cl-arrow { margin-left: auto; color: var(--muted); transition: transform .25s; }
-    .contact-link:hover .cl-arrow { transform: translateX(4px); color: var(--cyan); }
-
-    .contact-right { display: flex; }
-    .big-copy-btn {
-      width: 100%;
-      min-height: 220px;
-      border-radius: 22px;
-      border: 1px dashed rgba(255,255,255,0.25);
-      background: rgba(10,10,18,0.35);
+    .copy-btn {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.78rem;
+      padding: 12px 18px;
+      background: transparent;
       color: var(--ink);
-      padding: 28px;
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      justify-content: center;
-      gap: 10px;
+      border: 1px solid var(--line-strong);
+      border-radius: 4px;
       cursor: pointer;
-      transition: all .25s;
-      text-align: left;
-      font-family: inherit;
+      transition: background .2s, border-color .2s;
     }
-    .big-copy-btn:hover {
-      transform: translateY(-4px) rotate(-0.5deg);
-      border-color: var(--pink);
-      background: rgba(200,183,154,0.08);
+    .copy-btn:hover {
+      background: var(--ink);
+      color: var(--paper);
+      border-color: var(--ink);
     }
-    .big-copy-label {
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 0.75rem;
-      color: var(--pink);
-      text-transform: uppercase;
-      letter-spacing: 0.14em;
+    .copy-status {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.74rem;
+      color: var(--moss);
+      min-height: 1.2em;
     }
-    .big-copy-value {
-      font-size: clamp(1.2rem, 2.8vw, 1.9rem);
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      word-break: break-word;
-    }
-    .big-copy-hint {
-      color: var(--muted);
-      font-size: 0.88rem;
-      margin-top: 8px;
+    .copy-note {
+      margin-top: 22px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+      font-size: 0.86rem;
+      line-height: 1.75;
+      color: var(--ink-muted);
     }
 
     /* Footer */
-    .footer {
-      padding: 28px 0 50px;
-      border-top: 1px solid rgba(255,255,255,0.06);
-      color: var(--muted);
-      font-size: 0.86rem;
+    footer {
+      padding: 28px 0 44px;
+      border-top: 1px solid var(--line);
+      font-family: 'DM Mono', monospace;
+      font-size: 0.74rem;
+      color: var(--ink-muted);
     }
     .footer-inner {
       display: flex;
       justify-content: space-between;
       gap: 16px;
       flex-wrap: wrap;
+      align-items: center;
     }
-    .footer .tiny { color: #7f7f98; }
+    .footer-inner button {
+      background: none;
+      border: none;
+      padding: 0;
+      font: inherit;
+      color: var(--ink-muted);
+      cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    .footer-inner button:hover { color: var(--ink); }
 
     /* Reveal */
     .reveal {
       opacity: 0;
-      transform: translateY(28px);
-      transition: opacity .8s ease, transform .8s ease;
+      transform: translateY(18px);
+      transition: opacity .7s ease, transform .7s ease;
     }
     .reveal.visible {
       opacity: 1;
       transform: translateY(0);
     }
 
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: #1e1d1a;
+      color: #f5f1e8;
+      padding: 14px 20px;
+      border-radius: 6px;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.78rem;
+      z-index: 200;
+      opacity: 0;
+      transition: all .25s;
+      pointer-events: none;
+      max-width: min(560px, calc(100% - 48px));
+      text-align: center;
+      line-height: 1.6;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
     /* Responsive */
     @media (max-width: 980px) {
-      .hero-grid { grid-template-columns: 1fr; }
-      .hero-side { justify-self: start; text-align: left; }
-      .about-grid { grid-template-columns: 1fr; }
-      .skills-grid { grid-template-columns: 1fr; }
-      .projects-grid { grid-template-columns: 1fr; }
-      .contact-card { grid-template-columns: 1fr; }
-      .fun-banner { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .scroll-hint { display: none; }
+      .hero-layout { grid-template-columns: 1fr; gap: 36px; }
+      .hero-side { justify-self: start; width: min(100%, 440px); }
+      .section-head { grid-template-columns: 1fr; gap: 14px; }
+      .section-label { padding-top: 0; }
+      .about-layout { grid-template-columns: 1fr; gap: 36px; }
+      .work-item {
+        grid-template-columns: 56px minmax(0, 1fr);
+        gap: 10px 20px;
+      }
+      .work-desc { grid-column: 2; }
+      .work-meta { grid-column: 2; text-align: left; }
+      .work-tags { justify-content: flex-start; max-width: none; }
+      .cap-grid { grid-template-columns: 1fr; border-bottom: none; }
+      .cap-col {
+        padding: 28px 0;
+        margin-right: 0;
+        border-right: none;
+        border-bottom: 1px solid var(--line);
+      }
+      .cap-col:last-child { padding-left: 0; border-bottom: 1px solid var(--line); }
+      .cap-col:nth-child(2) { padding-left: 0; padding-right: 0; }
+      .contact-layout { grid-template-columns: 1fr; gap: 36px; }
+      .stat-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .scroll-cue { display: none; }
     }
-    @media (max-width: 760px) {
+    @media (max-width: 720px) {
+      .wrap { width: min(1180px, calc(100% - 40px)); }
       .menu-btn { display: inline-flex; align-items: center; justify-content: center; }
       .nav-links {
         position: absolute;
         top: calc(100% + 10px);
-        left: 24px; right: 24px;
-        background: rgba(18,18,31,0.96);
-        border: 1px solid var(--stroke);
-        border-radius: 16px;
+        left: 20px; right: 20px;
+        background: rgba(251,248,242,0.96);
+        border: 1px solid var(--line);
+        border-radius: 8px;
         padding: 18px;
         flex-direction: column;
-        gap: 14px;
+        gap: 12px;
         display: none;
         backdrop-filter: blur(10px);
       }
       .nav-links.open { display: flex; }
-      .nav-cta { display: none; }
-      .hero { min-height: auto; padding-top: 130px; }
-      .section { padding: 80px 0; }
-      .terminal { transform: none; }
-      .status-card { transform: none; max-width: 100%; width: 100%; }
-      .contact-card { padding: 24px; }
+      .nav-note { display: none; }
+      .hero { min-height: auto; padding: 128px 0 56px; align-items: flex-start; }
+      .hero h1 { font-size: clamp(3.8rem, 16vw, 6rem); }
+      .section { padding: 76px 0; }
+      .work-item { grid-template-columns: 1fr; gap: 8px; }
+      .work-index { padding-top: 0; }
+      .work-desc, .work-meta { grid-column: auto; }
+      .note-list li { grid-template-columns: 1fr; gap: 2px; }
+      .contact-link { grid-template-columns: 72px 1fr auto; gap: 10px; }
     }
     @media (max-width: 420px) {
-      .fun-banner { grid-template-columns: 1fr 1fr; gap: 8px; }
+      .stat-strip { grid-template-columns: 1fr 1fr; gap: 20px; }
       .hero-actions { flex-direction: column; align-items: flex-start; }
       .btn { width: 100%; justify-content: center; }
+      .contact-link { grid-template-columns: 1fr auto; }
+      .contact-link .cl-type { grid-column: 1 / -1; }
     }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
@@ -1233,241 +919,472 @@
       .reveal { opacity: 1; transform: none; }
     }
   </style>
+</head>
+<body>
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
+
+  <div class="page">
+    <header id="header">
+      <div class="wrap nav">
+        <a class="logo" href="#top" aria-label="xsornz home">
+          <span class="logo-mark" aria-hidden="true"></span>
+          <span>xsornz</span>
+        </a>
+        <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">menu</button>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="#about">About</a></li>
+          <li><a href="#work">Work</a></li>
+          <li><a href="#capabilities">Capabilities</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+        <div class="nav-note"><span>available</span> / for good projects</div>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <div class="wrap hero-layout">
+          <div class="hero-copy">
+            <p class="kicker"><span class="kicker-line" aria-hidden="true"></span>Fullstack developer <em>/</em> based on planet Earth</p>
+            <h1>xsornz<span class="italic">.</span></h1>
+            <p class="hero-role">
+              I build web products from interface to database.
+              <span class="aside">(The bugs are mostly on purpose. Mostly.)</span>
+            </p>
+            <p class="hero-sub"><span id="typed"></span><span class="typing-caret" aria-hidden="true"></span></p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#work">See selected work</a>
+              <a class="btn btn-ghost" href="#contact">Start a conversation</a>
+            </div>
+          </div>
+          <div class="hero-side">
+            <div class="desk-note" aria-label="Current status">
+              <div class="desk-note-title">
+                <span>desk note</span>
+                <span class="live">online</span>
+              </div>
+              <div class="note-row">
+                <span class="k">current mood</span>
+                <span class="v" id="moodText">building something</span>
+              </div>
+              <div class="note-row">
+                <span class="k">bugs introduced</span>
+                <span class="v rust" id="bugCount">0</span>
+              </div>
+              <div class="note-row">
+                <span class="k">bugs resolved</span>
+                <span class="v moss" id="fixCount">0</span>
+              </div>
+              <div class="note-row">
+                <span class="k">printer fixes</span>
+                <span class="v">no.</span>
+              </div>
+              <p class="note-foot">The counter is a joke. <button type="button" id="jokeBtn">The anxiety is real.</button></p>
+            </div>
+          </div>
+        </div>
+        <div class="scroll-cue" aria-hidden="true"><span class="tick"></span><span>scroll</span></div>
+      </section>
+
+      <section class="section section-border" id="about">
+        <div class="wrap">
+          <div class="section-head reveal">
+            <p class="section-label">01 / about</p>
+            <div>
+              <h2 class="section-title">A developer who cares about <em>how it feels.</em></h2>
+            </div>
+          </div>
+          <div class="about-layout">
+            <div class="about-text reveal">
+              <p class="pull">I like software that is useful, calm to use, and a little bit memorable.</p>
+              <p>
+                I'm <strong>xsornz</strong>, a fullstack developer. I work across the messy middle where
+                interfaces meet APIs, and APIs meet reality. My favorite projects are the ones where the
+                details matter: the flow, the speed, the small copy, the thing that makes someone smile
+                instead of sigh.
+              </p>
+              <p>
+                I can build the pretty part, the logical part, and the "why is this broken in production"
+                part. I also have a healthy relationship with <code>console.log</code>, which is a lie,
+                but a productive one.
+              </p>
+              <div class="about-facts">
+                <span>fullstack by habit</span>
+                <span>frontend by taste</span>
+                <span>backend by necessity</span>
+                <span>powered by noodles</span>
+              </div>
+            </div>
+            <div class="note-card reveal">
+              <ul class="note-list">
+                <li><span class="nk">name</span><span class="nv">xsornz</span></li>
+                <li><span class="nk">role</span><span class="nv">Fullstack developer</span></li>
+                <li><span class="nk">likes</span><span class="nv">clean UI, honest APIs, dumb jokes</span></li>
+                <li><span class="nk">dislikes</span><span class="nv">"works on my machine"</span></li>
+                <li><span class="nk">superpower</span><span class="nv good">making chaos look intentional</span></li>
+                <li><span class="nk">status</span><span class="nv">probably building something</span></li>
+              </ul>
+              <p class="note-aside">Design philosophy: <em>make it work, make it clear, then make it charming.</em></p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-border" id="work">
+        <div class="wrap">
+          <div class="section-head reveal">
+            <p class="section-label">02 / selected work</p>
+            <div>
+              <h2 class="section-title">A few things built <em>instead of sleeping.</em></h2>
+              <p class="section-intro">Some real, some hypothetical, all painfully plausible. Ask me which is which and I'll answer with professional confidence.</p>
+            </div>
+          </div>
+
+          <div class="work-list">
+            <article class="work-item reveal">
+              <div class="work-index">001</div>
+              <div class="work-name">
+                ShopTillYouDrop
+                <span>e-commerce web app</span>
+              </div>
+              <p class="work-desc">A store flow that makes buying feel easy and returning feel emotionally complicated. Product browsing, cart, checkout, auth, the usual commerce drama.</p>
+              <div class="work-meta">
+                <div class="work-tags">
+                  <span>React</span>
+                  <span>Node.js</span>
+                  <span>MongoDB</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="work-item reveal">
+              <div class="work-index">002</div>
+              <div class="work-name">
+                YapApp
+                <span>real-time chat</span>
+              </div>
+              <p class="work-desc">A chat app for people with a lot to say. Real-time messages, rooms, presence, and just enough restraint to not become a group-chat disaster.</p>
+              <div class="work-meta">
+                <div class="work-tags">
+                  <span>Next.js</span>
+                  <span>WebSocket</span>
+                  <span>Postgres</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="work-item reveal">
+              <div class="work-index">003</div>
+              <div class="work-name">
+                DashBored
+                <span>analytics dashboard</span>
+              </div>
+              <p class="work-desc">Turns boring numbers into charts people actually want to look at. Filters, summaries, and data views that don't feel like homework.</p>
+              <div class="work-meta">
+                <div class="work-tags">
+                  <span>TypeScript</span>
+                  <span>REST API</span>
+                  <span>Charts</span>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <p class="work-foot reveal">Want the real repos and details? <a href="#contact">Ask nicely</a>. I'll be normal about it.</p>
+        </div>
+      </section>
+
+      <section class="section section-border" id="capabilities">
+        <div class="wrap">
+          <div class="section-head reveal">
+            <p class="section-label">03 / capabilities</p>
+            <div>
+              <h2 class="section-title">Enough tools to be dangerous. <em>Responsibly.</em></h2>
+              <p class="section-intro">I care less about collecting buzzwords and more about picking the right tool for the job. Still, here are the buzzwords.</p>
+            </div>
+          </div>
+
+          <div class="cap-grid reveal">
+            <div class="cap-col">
+              <p class="cap-name"><strong>Interface</strong> <span>01</span></p>
+              <p class="cap-desc">The part people touch. It should be clear, fast, and not annoying.</p>
+              <ul class="cap-list">
+                <li>HTML / CSS</li>
+                <li>JavaScript / TypeScript</li>
+                <li>React / Next.js</li>
+                <li>Tailwind</li>
+                <li>Three.js (when the vibe demands it)</li>
+              </ul>
+            </div>
+            <div class="cap-col">
+              <p class="cap-name"><strong>Systems</strong> <span>02</span></p>
+              <p class="cap-desc">The part people don't see, but definitely feel when it breaks.</p>
+              <ul class="cap-list">
+                <li>Node.js / Express</li>
+                <li>REST APIs</li>
+                <li>PostgreSQL / MongoDB</li>
+                <li>Authentication</li>
+                <li>WebSockets</li>
+              </ul>
+            </div>
+            <div class="cap-col">
+              <p class="cap-name"><strong>Workflow</strong> <span>03</span></p>
+              <p class="cap-desc">The glue, the habits, and the things that keep projects alive.</p>
+              <ul class="cap-list">
+                <li>Git / GitHub</li>
+                <li>Docker</li>
+                <li>Linux</li>
+                <li>CI/CD</li>
+                <li>Figma</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="stat-strip reveal" aria-label="A few honest numbers">
+            <div class="stat">
+              <div class="stat-value"><span class="count" data-target="99">0</span><span>%</span></div>
+              <p class="stat-label">runs on coffee and stubbornness</p>
+            </div>
+            <div class="stat">
+              <div class="stat-value"><span class="count" data-target="3">0</span><span>am</span></div>
+              <p class="stat-label">peak "one more fix" hour</p>
+            </div>
+            <div class="stat">
+              <div class="stat-value"><span class="count" data-target="100">0</span><span>+</span></div>
+              <p class="stat-label">tabs open, emotionally</p>
+            </div>
+            <div class="stat">
+              <div class="stat-value"><span class="count" data-target="0">0</span></div>
+              <p class="stat-label">printers fixed (boundaries)</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-border" id="contact">
+        <div class="wrap">
+          <div class="section-head reveal">
+            <p class="section-label">04 / contact</p>
+            <div>
+              <h2 class="section-title">Got an idea? <em>Let's make it real.</em></h2>
+            </div>
+          </div>
+
+          <div class="contact-layout">
+            <div class="reveal">
+              <p class="contact-lead">
+                If you need someone who can think through the product, build the thing, and still keep a sense of humor when CSS misbehaves, we should talk.
+                <span class="small-joke">(I'll bring the code. You bring the problem.)</span>
+              </p>
+              <div class="contact-links">
+                <a class="contact-link" href="mailto:hello@xsornz.dev">
+                  <span class="cl-type">email</span>
+                  <span class="cl-val">hello@xsornz.dev</span>
+                  <span class="cl-arrow" aria-hidden="true">?</span>
+                </a>
+                <a class="contact-link" href="https://github.com/xsornz" target="_blank" rel="noopener noreferrer">
+                  <span class="cl-type">github</span>
+                  <span class="cl-val">github.com/xsornz</span>
+                  <span class="cl-arrow" aria-hidden="true">?</span>
+                </a>
+              </div>
+            </div>
+
+            <div class="copy-block reveal">
+              <p class="copy-label">quick copy</p>
+              <p class="copy-email">hello@xsornz.dev</p>
+              <div class="copy-actions">
+                <button class="copy-btn" id="copyEmailBtn" type="button">Copy email address</button>
+                <span class="copy-status" id="copyStatus" aria-live="polite"></span>
+              </div>
+              <p class="copy-note">No contact form because we both know it would end up in a void. A good old email works beautifully.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap footer-inner">
+        <p>? <span id="year"></span> xsornz. made with care and a suspicious amount of caffeine.</p>
+        <button type="button" id="footerJoke">do not click</button>
+      </div>
+    </footer>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
   <script type="module">
     import * as THREE from 'https://unpkg.com/three@0.160.0/build/three.module.js';
 
-    // ==========================
-    // THREE.JS BACKGROUND
-    // ==========================
+    // Subtle scene: a single wireframe form + a few quiet planes.
+    // One orchestrated moment: it settles in on load; after that it just breathes.
     const canvas = document.getElementById('bg-canvas');
     const scene = new THREE.Scene();
-    scene.fog = new THREE.FogExp2(0x111110, 0.012);
+    scene.fog = new THREE.FogExp2(0xf5f1e8, 0.018);
 
-    const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 200);
-    camera.position.set(0, 0, 28);
+    const camera = new THREE.PerspectiveCamera(55, window.innerWidth / window.innerHeight, 0.1, 100);
+    camera.position.set(0, 0, 26);
 
     const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     renderer.setSize(window.innerWidth, window.innerHeight);
-    renderer.setClearColor(0x111110, 1);
+    renderer.setClearColor(0xf5f1e8, 1);
 
-    // Lights
-    const ambient = new THREE.AmbientLight(0xffffff, 0.45);
+    const ambient = new THREE.AmbientLight(0xffffff, 0.9);
     scene.add(ambient);
-    const p1 = new THREE.PointLight(0xc8b79a, 2.2, 120);
-    p1.position.set(15, 10, 10);
-    scene.add(p1);
-    const p2 = new THREE.PointLight(0xaeb8b1, 2.0, 120);
-    p2.position.set(-15, -10, 10);
-    scene.add(p2);
-    const p3 = new THREE.PointLight(0xd6cdbf, 1.2, 120);
-    p3.position.set(0, 15, -10);
-    scene.add(p3);
+    const key = new THREE.DirectionalLight(0xffffff, 0.7);
+    key.position.set(8, 10, 8);
+    scene.add(key);
+    const fill = new THREE.DirectionalLight(0xdfe7e1, 0.5);
+    fill.position.set(-10, -4, 6);
+    scene.add(fill);
 
-    // Main knot
-    const knotGeo = new THREE.TorusKnotGeometry(6, 1.6, 220, 32);
-    const knotMat = new THREE.MeshStandardMaterial({
-      color: 0x8f8a84,
-      metalness: 0.55,
-      roughness: 0.2,
-      emissive: 0x1e1b17,
-      emissiveIntensity: 0.6,
-      wireframe: false
-    });
-    const knot = new THREE.Mesh(knotGeo, knotMat);
-    knot.position.set(8, 0, -6);
-    scene.add(knot);
+    const group = new THREE.Group();
+    scene.add(group);
 
-    // Wireframe shell
-    const shellGeo = new THREE.IcosahedronGeometry(11, 1);
-    const shellMat = new THREE.MeshBasicMaterial({
-      color: 0xaeb8b1,
+    // Main form: knot, but quiet (wireframe, low contrast)
+    const knotGeo = new THREE.TorusKnotGeometry(5.2, 1.25, 180, 24, 2, 5);
+    const knotMat = new THREE.MeshBasicMaterial({
+      color: 0x8a9a90,
       wireframe: true,
       transparent: true,
-      opacity: 0.08
+      opacity: 0.22
+    });
+    const knot = new THREE.Mesh(knotGeo, knotMat);
+    group.add(knot);
+
+    // Outer shell
+    const shellGeo = new THREE.IcosahedronGeometry(9.5, 1);
+    const shellMat = new THREE.MeshBasicMaterial({
+      color: 0xb8b2a7,
+      wireframe: true,
+      transparent: true,
+      opacity: 0.10
     });
     const shell = new THREE.Mesh(shellGeo, shellMat);
-    shell.position.copy(knot.position);
-    scene.add(shell);
+    group.add(shell);
 
-    // Floating shapes
-    const shapes = [];
-    const geoList = [
-      new THREE.IcosahedronGeometry(1, 0),
-      new THREE.OctahedronGeometry(1, 0),
-      new THREE.TetrahedronGeometry(1, 0),
-      new THREE.TorusGeometry(0.9, 0.35, 16, 32),
-      new THREE.BoxGeometry(1.2, 1.2, 1.2)
+    // A few floating solids (muted, small) - the "playful" bits
+    const accents = [];
+    const geos = [
+      new THREE.IcosahedronGeometry(0.9, 0),
+      new THREE.OctahedronGeometry(0.8, 0),
+      new THREE.TorusGeometry(0.7, 0.22, 12, 28),
+      new THREE.BoxGeometry(1, 1, 1)
     ];
-    const palette = [0xc8b79a, 0xaeb8b1, 0xd6cdbf, 0x8f8a84, 0xc9bda8];
-    for (let i = 0; i < 28; i++) {
-      const geo = geoList[Math.floor(Math.random() * geoList.length)];
-      const mat = new THREE.MeshStandardMaterial({
-        color: palette[Math.floor(Math.random() * palette.length)],
-        metalness: 0.4,
-        roughness: 0.35,
-        transparent: true,
-        opacity: 0.85
-      });
-      const mesh = new THREE.Mesh(geo, mat);
-      const r = 18 + Math.random() * 26;
-      const theta = Math.random() * Math.PI * 2;
-      const phi = Math.acos(2 * Math.random() - 1);
-      mesh.position.set(
-        Math.sin(phi) * Math.cos(theta) * r * 0.8,
-        (Math.random() - 0.5) * 28,
-        (Math.random() - 0.5) * 26 - 8
-      );
-      const s = 0.5 + Math.random() * 1.4;
+    const mats = [
+      new THREE.MeshStandardMaterial({ color: 0xcfc6b8, roughness: 0.6, metalness: 0.1, flatShading: true }),
+      new THREE.MeshStandardMaterial({ color: 0xb7c4bc, roughness: 0.6, metalness: 0.1, flatShading: true }),
+      new THREE.MeshStandardMaterial({ color: 0xd8ccb8, roughness: 0.6, metalness: 0.1, flatShading: true }),
+      new THREE.MeshStandardMaterial({ color: 0xaeb8b1, roughness: 0.6, metalness: 0.1, flatShading: true })
+    ];
+    const positions = [
+      [-11, 5, -6],
+      [12, -4, -8],
+      [-9, -7, -4],
+      [10, 7, -10],
+      [-14, 0, -12],
+      [6, -9, -6]
+    ];
+    for (let i = 0; i < positions.length; i++) {
+      const mesh = new THREE.Mesh(geos[i % geos.length], mats[i % mats.length]);
+      mesh.position.set(positions[i][0], positions[i][1], positions[i][2]);
+      const s = 0.8 + (i % 3) * 0.25;
       mesh.scale.setScalar(s);
       mesh.userData = {
-        rx: (Math.random() - 0.5) * 0.01,
-        ry: (Math.random() - 0.5) * 0.01,
-        rz: (Math.random() - 0.5) * 0.01,
+        rx: (Math.random() - 0.5) * 0.006,
+        ry: (Math.random() - 0.5) * 0.006,
         baseY: mesh.position.y,
-        floatOffset: Math.random() * Math.PI * 2,
-        floatSpeed: 0.4 + Math.random() * 0.6,
-        floatAmp: 0.4 + Math.random() * 1.2
+        off: Math.random() * Math.PI * 2,
+        amp: 0.35 + Math.random() * 0.4,
+        speed: 0.35 + Math.random() * 0.25
       };
       scene.add(mesh);
-      shapes.push(mesh);
+      accents.push(mesh);
     }
 
-    // Particles
-    const particleCount = 900;
-    const positions = new Float32Array(particleCount * 3);
-    const colors = new Float32Array(particleCount * 3);
-    const c1 = new THREE.Color(0xc8b79a);
-    const c2 = new THREE.Color(0xaeb8b1);
-    const c3 = new THREE.Color(0xd6cdbf);
-    for (let i = 0; i < particleCount; i++) {
-      const i3 = i * 3;
-      positions[i3] = (Math.random() - 0.5) * 90;
-      positions[i3 + 1] = (Math.random() - 0.5) * 60;
-      positions[i3 + 2] = (Math.random() - 0.5) * 60 - 10;
-      const mix = Math.random();
-      const c = mix < 0.33 ? c1 : mix < 0.66 ? c2 : c3;
-      colors[i3] = c.r;
-      colors[i3 + 1] = c.g;
-      colors[i3 + 2] = c.b;
+    // Sparse dots (like dust/paper specks), very subtle
+    const dotCount = 220;
+    const dotPos = new Float32Array(dotCount * 3);
+    for (let i = 0; i < dotCount; i++) {
+      dotPos[i * 3] = (Math.random() - 0.5) * 70;
+      dotPos[i * 3 + 1] = (Math.random() - 0.5) * 45;
+      dotPos[i * 3 + 2] = (Math.random() - 0.5) * 30 - 10;
     }
-    const particlesGeo = new THREE.BufferGeometry();
-    particlesGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
-    particlesGeo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
-    const particlesMat = new THREE.PointsMaterial({
-      size: 0.12,
-      vertexColors: true,
-      transparent: true,
-      opacity: 0.85,
-      blending: THREE.AdditiveBlending,
-      depthWrite: false
-    });
-    const particles = new THREE.Points(particlesGeo, particlesMat);
-    scene.add(particles);
+    const dotsGeo = new THREE.BufferGeometry();
+    dotsGeo.setAttribute('position', new THREE.BufferAttribute(dotPos, 3));
+    const dotsMat = new THREE.PointsMaterial({ color: 0xa9a49a, size: 0.06, transparent: true, opacity: 0.55 });
+    const dots = new THREE.Points(dotsGeo, dotsMat);
+    scene.add(dots);
 
-    // Mouse parallax
-    let mouseX = 0, mouseY = 0;
-    let targetX = 0, targetY = 0;
+    // Layout positioning
+    function layoutScene() {
+      const mobile = window.innerWidth < 980;
+      group.position.x = mobile ? 4 : 7.5;
+      group.position.y = mobile ? 2 : -0.5;
+      group.position.z = mobile ? -10 : -6;
+      shell.position.set(0, 0, 0);
+    }
+    layoutScene();
+
+    // Pointer parallax (gentle)
+    let mx = 0, my = 0, tx = 0, ty = 0;
     window.addEventListener('pointermove', (e) => {
-      mouseX = (e.clientX / window.innerWidth) * 2 - 1;
-      mouseY = (e.clientY / window.innerHeight) * 2 - 1;
-    });
+      mx = (e.clientX / window.innerWidth) * 2 - 1;
+      my = (e.clientY / window.innerHeight) * 2 - 1;
+    }, { passive: true });
 
-    // Scroll influence
     let scrollY = 0;
     window.addEventListener('scroll', () => { scrollY = window.scrollY || 0; }, { passive: true });
 
-    // Resize
     window.addEventListener('resize', () => {
       camera.aspect = window.innerWidth / window.innerHeight;
       camera.updateProjectionMatrix();
       renderer.setSize(window.innerWidth, window.innerHeight);
+      layoutScene();
     });
 
-    // Animate
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const clock = new THREE.Clock();
+
     function animate() {
       requestAnimationFrame(animate);
       const t = clock.getElapsedTime();
+      tx += (mx - tx) * 0.025;
+      ty += (my - ty) * 0.025;
 
-      targetX += (mouseX - targetX) * 0.03;
-      targetY += (mouseY - targetY) * 0.03;
+      const speed = reduceMotion ? 0.02 : 1;
+      knot.rotation.x = t * 0.08 * speed + ty * 0.25;
+      knot.rotation.y = t * 0.12 * speed + tx * 0.35;
+      shell.rotation.x = -t * 0.03 * speed;
+      shell.rotation.y = t * 0.04 * speed;
+      group.position.y += ( (window.innerWidth < 980 ? 2 : -0.5) + Math.sin(t * 0.5) * 0.25 - group.position.y ) * 0.02;
 
-      knot.rotation.x = t * 0.22 + targetY * 0.4;
-      knot.rotation.y = t * 0.32 + targetX * 0.6;
-      shell.rotation.x = -t * 0.08;
-      shell.rotation.y = t * 0.06;
-      shell.position.y = Math.sin(t * 0.6) * 0.6;
-
-      // responsive layout for knot
-      const isMobile = window.innerWidth < 900;
-      const targetKnotX = isMobile ? 0 : 8;
-      const targetKnotY = isMobile ? 3 : 0;
-      const targetKnotZ = isMobile ? -12 : -6;
-      knot.position.x += (targetKnotX - knot.position.x) * 0.03;
-      knot.position.y += (targetKnotY - knot.position.y) * 0.03 + Math.sin(t * 0.8) * 0.003;
-      knot.position.z += (targetKnotZ - knot.position.z) * 0.03;
-      shell.position.x = knot.position.x;
-      shell.position.z = knot.position.z;
-
-      for (const m of shapes) {
-        m.rotation.x += m.userData.rx;
-        m.rotation.y += m.userData.ry;
-        m.rotation.z += m.userData.rz;
-        m.position.y = m.userData.baseY + Math.sin(t * m.userData.floatSpeed + m.userData.floatOffset) * m.userData.floatAmp;
+      for (const m of accents) {
+        m.rotation.x += m.userData.rx * speed;
+        m.rotation.y += m.userData.ry * speed;
+        m.position.y = m.userData.baseY + Math.sin(t * m.userData.speed * speed + m.userData.off) * m.userData.amp;
       }
 
-      particles.rotation.y = t * 0.015;
-      particles.rotation.x = Math.sin(t * 0.05) * 0.03;
-
-      camera.position.x += (targetX * 2.2 - camera.position.x) * 0.02;
-      camera.position.y += (-targetY * 1.2 - scrollY * 0.0015 - camera.position.y) * 0.02;
-      camera.lookAt(0, 0, -8);
+      dots.rotation.y = t * 0.006 * speed;
+      camera.position.x += (tx * 1.2 - camera.position.x) * 0.02;
+      camera.position.y += (-ty * 0.6 - scrollY * 0.0008 - camera.position.y) * 0.02;
+      camera.lookAt(0, 0, -6);
 
       renderer.render(scene, camera);
     }
     animate();
   </script>
+
   <script>
-    // ==========================
-    // UI INTERACTIONS
-    // ==========================
+    // UI behavior (small, purposeful)
     const $ = (s, ctx=document) => ctx.querySelector(s);
     const $$ = (s, ctx=document) => Array.from(ctx.querySelectorAll(s));
 
-    // Cursor
-    const cursor = $('#cursor');
-    const cursorDot = $('#cursorDot');
-    let cx = 0, cy = 0, dx = 0, dy = 0;
-    if (window.matchMedia('(pointer: fine)').matches) {
-      window.addEventListener('pointermove', (e) => {
-        cx = e.clientX; cy = e.clientY;
-        cursorDot.style.left = cx + 'px';
-        cursorDot.style.top = cy + 'px';
-      });
-      function animateCursor() {
-        dx += (cx - dx) * 0.18;
-        dy += (cy - dy) * 0.18;
-        cursor.style.left = dx + 'px';
-        cursor.style.top = dy + 'px';
-        requestAnimationFrame(animateCursor);
-      }
-      animateCursor();
-      const hoverables = () => $$('.hoverable, a, button, .tag, .project-card');
-      function bindHover() {
-        hoverables().forEach(el => {
-          el.addEventListener('mouseenter', () => cursor.classList.add('grow'));
-          el.addEventListener('mouseleave', () => cursor.classList.remove('grow'));
-        });
-      }
-      bindHover();
-    }
-
-    // Header scroll
+    // Header
     const header = $('#header');
-    function onScroll() {
-      header.classList.toggle('scrolled', window.scrollY > 20);
-    }
+    const onScroll = () => header.classList.toggle('scrolled', window.scrollY > 10);
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
 
@@ -1477,93 +1394,86 @@
     menuBtn.addEventListener('click', () => {
       const open = navLinks.classList.toggle('open');
       menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
-      menuBtn.textContent = open ? '✕' : '☰';
+      menuBtn.textContent = open ? 'close' : 'menu';
     });
     $$('#navLinks a').forEach(a => a.addEventListener('click', () => {
       navLinks.classList.remove('open');
       menuBtn.setAttribute('aria-expanded', 'false');
-      menuBtn.textContent = '☰';
+      menuBtn.textContent = 'menu';
     }));
 
-    // Typing effect
+    // Typing line (one small playful touch)
     const phrases = [
-      'building frontends that feel alive.',
-      'wrangling backends that behave (usually).',
-      'shipping bugs... I mean features.',
-      'turning "what if?" into "it works!"',
-      'currently accepting snacks as payment.'
+      'currently turning coffee into deployable mistakes.',
+      'frontend, backend, and the weird bits in between.',
+      'making things that work. then making them nice.',
+      'available for projects that deserve good craft.'
     ];
     const typedEl = $('#typed');
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     let pi = 0, ci = 0, deleting = false;
     function typeLoop() {
+      if (reduceMotion) { typedEl.textContent = phrases[0]; return; }
       const phrase = phrases[pi];
       if (!deleting) {
         typedEl.textContent = phrase.slice(0, ci + 1);
         ci++;
-        if (ci === phrase.length) {
-          deleting = true;
-          setTimeout(typeLoop, 1700);
-          return;
-        }
-        setTimeout(typeLoop, 38 + Math.random() * 35);
+        if (ci === phrase.length) { deleting = true; setTimeout(typeLoop, 1800); return; }
+        setTimeout(typeLoop, 36 + Math.random() * 28);
       } else {
         typedEl.textContent = phrase.slice(0, ci - 1);
         ci--;
-        if (ci === 0) {
-          deleting = false;
-          pi = (pi + 1) % phrases.length;
-          setTimeout(typeLoop, 300);
-          return;
-        }
-        setTimeout(typeLoop, 18);
+        if (ci === 0) { deleting = false; pi = (pi + 1) % phrases.length; setTimeout(typeLoop, 260); return; }
+        setTimeout(typeLoop, 16);
       }
     }
     typeLoop();
 
-    // Mood + fake bug counters (playful)
-    const moods = ['shipping 🚀', 'caffeinated ☕', 'debugging 🐛', 'in the zone 🧠', 'totally fine 🔥'];
+    // Desk note counters (playful but calm)
+    const moods = ['building something', 'thinking in components', 'debugging politely', 'in a good flow', 'pretending this was easy'];
     const moodText = $('#moodText');
     const bugCount = $('#bugCount');
     const fixCount = $('#fixCount');
-    let bugs = 0, fixes = 0;
+    let bugs = 0;
     function tickBugs() {
-      bugs += Math.floor(Math.random() * 3);
-      // fixes always lag a bit behind for the joke
-      fixes = Math.max(0, bugs - Math.floor(Math.random() * 4) - 1);
+      if (reduceMotion) { bugCount.textContent = '3'; fixCount.textContent = '2'; return; }
+      bugs += Math.floor(Math.random() * 2) + 1;
+      const fixes = Math.max(0, bugs - (Math.floor(Math.random() * 2) + 1));
       bugCount.textContent = bugs;
       fixCount.textContent = fixes;
       moodText.textContent = moods[Math.floor(Math.random() * moods.length)];
     }
     tickBugs();
-    setInterval(tickBugs, 2400);
+    setInterval(tickBugs, 2600);
 
-    // Reveal on scroll
+    // Reveal (gentle, single behavior)
     const revealEls = $$('.reveal');
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-          io.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.12 });
-    revealEls.forEach(el => io.observe(el));
+    if (reduceMotion) {
+      revealEls.forEach(el => el.classList.add('visible'));
+    } else {
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) { entry.target.classList.add('visible'); io.unobserve(entry.target); }
+        });
+      }, { threshold: 0.12 });
+      revealEls.forEach(el => io.observe(el));
+    }
 
-    // Counter animation for fun stats
-    const counters = $$('.fun-num[data-target]');
+    // Stats count
+    const counters = $$('.count[data-target]');
     const counterIO = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
         if (!entry.isIntersecting) return;
         const el = entry.target;
         const target = parseInt(el.dataset.target, 10);
-        const duration = 1400;
+        if (reduceMotion) { el.textContent = target; counterIO.unobserve(el); return; }
+        const duration = 1200;
         const start = performance.now();
         function step(now) {
           const p = Math.min((now - start) / duration, 1);
           const eased = 1 - Math.pow(1 - p, 3);
           el.textContent = Math.floor(eased * target);
-          if (p < 1) requestAnimationFrame(step);
-          else el.textContent = target;
+          if (p < 1) requestAnimationFrame(step); else el.textContent = target;
         }
         requestAnimationFrame(step);
         counterIO.unobserve(el);
@@ -1573,63 +1483,50 @@
 
     // Copy email
     const copyBtn = $('#copyEmailBtn');
-    const copyHint = $('#copyHint');
-    const email = 'hello@xsornz.dev';
+    const copyStatus = $('#copyStatus');
     copyBtn.addEventListener('click', async () => {
+      const email = 'hello@xsornz.dev';
       try {
         await navigator.clipboard.writeText(email);
-        copyHint.textContent = 'copied! now go say hi ✨';
-        copyBtn.style.borderColor = '#d6cdbf';
       } catch (e) {
-        // fallback
         const ta = document.createElement('textarea');
-        ta.value = email;
-        document.body.appendChild(ta);
-        ta.select();
-        document.execCommand('copy');
-        ta.remove();
-        copyHint.textContent = 'copied! now go say hi ✨';
+        ta.value = email; document.body.appendChild(ta); ta.select();
+        document.execCommand('copy'); ta.remove();
       }
-      setTimeout(() => {
-        copyHint.textContent = 'no carrier pigeons required';
-        copyBtn.style.borderColor = '';
-      }, 2000);
+      copyStatus.textContent = 'Copied. Say hi.';
+      setTimeout(() => { copyStatus.textContent = ''; }, 2000);
+    });
+
+    // Toast
+    const toast = $('#toast');
+    let toastTimer;
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove('show'), 2000);
+    }
+
+    // Playful moments
+    $('#jokeBtn').addEventListener('click', () => {
+      showToast('Known issue: bug count increases when observed.');
+    });
+    const footerJoke = $('#footerJoke');
+    let clicks = 0;
+    footerJoke.addEventListener('click', () => {
+      clicks++;
+      const msgs = [
+        'You clicked. Naturally.',
+        'Nothing happened. Which is a kind of bug.',
+        'Okay, fine: you found the secret good-luck pixel.',
+        'Still here? You would make a great QA.'
+      ];
+      showToast(msgs[Math.min(clicks - 1, msgs.length - 1)]);
+      if (clicks >= 4) footerJoke.textContent = 'you clicked it';
     });
 
     // Year
     $('#year').textContent = new Date().getFullYear();
-
-    // Tiny easter egg: click logo badge
-    const badge = document.querySelector('.logo-badge');
-    let badgeClicks = 0;
-    badge.addEventListener('click', (e) => {
-      e.preventDefault();
-      badgeClicks++;
-      const msgs = ['hey!', 'that tickles', 'stop poking me', 'ok fine you found the secret', '🥚 egg unlocked: you are awesome'];
-      const msg = msgs[Math.min(badgeClicks - 1, msgs.length - 1)];
-      showToast(msg);
-    });
-
-    function showToast(text) {
-      let t = document.querySelector('.toast');
-      if (!t) {
-        t = document.createElement('div');
-        t.className = 'toast';
-        t.style.cssText = 'position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(20px);background:#1e1e30;color:#f4f4fb;padding:14px 22px;border-radius:14px;border:1px solid rgba(255,255,255,0.15);font-family:IBM Plex Mono,monospace;font-size:0.82rem;z-index:99999;opacity:0;transition:all .25s;box-shadow:0 10px 30px rgba(0,0,0,0.4);pointer-events:none;';
-        document.body.appendChild(t);
-      }
-      t.textContent = text;
-      requestAnimationFrame(() => {
-        t.style.opacity = '1';
-        t.style.transform = 'translateX(-50%) translateY(0)';
-      });
-      clearTimeout(t._timer);
-      t._timer = setTimeout(() => {
-        t.style.opacity = '0';
-        t.style.transform = 'translateX(-50%) translateY(20px)';
-      }, 1800);
-    }
   </script>
 </body>
 </html>
-
