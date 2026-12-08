@@ -160,12 +160,13 @@
     }
     .hero-layout {
       display: grid;
-      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
-      gap: 24px;
+      grid-template-columns: minmax(0, 1fr) minmax(280px, 360px);
+      gap: clamp(32px, 5vw, 72px);
       align-items: end;
       width: 100%;
+      max-width: 1080px;
     }
-    .hero-copy { max-width: 760px; padding-bottom: 10px; }
+    .hero-copy { max-width: 700px; padding-bottom: 10px; }
     .kicker {
       font-family: 'DM Mono', monospace;
       font-size: 0.8rem;
@@ -268,8 +269,9 @@
     }
 
     .hero-side {
-      justify-self: end;
-      width: min(100%, 380px);
+      justify-self: start;
+      width: 100%;
+      max-width: 360px;
       padding-bottom: 18px;
     }
     .desk-note {
