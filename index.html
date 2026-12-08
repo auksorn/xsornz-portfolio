@@ -4,10 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>xsornz ? fullstack developer</title>
-  <meta name="description" content="Portfolio of xsornz, a fullstack developer who builds thoughtful web things with a slightly mischievous streak." />
+  <meta name="description" content="Portfolio of xsornz. A practice project showcasing web design and development." />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600&family=DM+Mono:wght@400;500&family=Noto+Sans+Thai:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
     :root {
       --paper: #f5f1e8;
@@ -26,7 +26,7 @@
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
     body {
-      font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
+      font-family: 'DM Sans', 'Noto Sans Thai', system-ui, -apple-system, sans-serif;
       background: var(--paper);
       color: var(--ink);
       overflow-x: hidden;
@@ -45,7 +45,6 @@
     a { color: inherit; text-decoration: none; }
     img { max-width: 100%; display: block; }
 
-    /* Canvas sits behind content but over paper */
     #bg-canvas {
       position: fixed;
       top: 0; left: 0;
@@ -91,6 +90,7 @@
       display: inline-flex;
       align-items: center;
       gap: 10px;
+      flex-shrink: 0;
     }
     .logo-mark {
       width: 9px; height: 9px;
@@ -117,6 +117,7 @@
       list-style: none;
       font-size: 0.92rem;
       color: var(--ink-muted);
+      align-items: center;
     }
     .nav-links a {
       padding: 4px 0;
@@ -127,17 +128,37 @@
       color: var(--ink);
       border-bottom-color: var(--ink);
     }
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-shrink: 0;
+    }
     .nav-note {
       font-family: 'DM Mono', monospace;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       color: var(--ink-muted);
-      padding: 10px 16px;
+      padding: 10px 14px;
       border: 1px solid var(--line);
       border-radius: 999px;
       background: rgba(251,248,242,0.7);
       white-space: nowrap;
     }
     .nav-note span { color: var(--moss); }
+    .lang-btn {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.74rem;
+      padding: 10px 14px;
+      border: 1px solid var(--line-strong);
+      border-radius: 999px;
+      background: transparent;
+      color: var(--ink);
+      cursor: pointer;
+      transition: background .2s, color .2s;
+      white-space: nowrap;
+      min-width: 56px;
+    }
+    .lang-btn:hover { background: var(--ink); color: var(--paper); }
     .menu-btn {
       display: none;
       background: none;
@@ -145,9 +166,38 @@
       color: var(--ink);
       width: 44px; height: 44px;
       border-radius: 8px;
-      font-size: 1.1rem;
+      font-size: 0.78rem;
       cursor: pointer;
-      font-family: inherit;
+      font-family: 'DM Mono', monospace;
+    }
+
+    /* Practice banner */
+    .practice-banner {
+      margin-top: 26px;
+      display: inline-flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 14px 18px;
+      border: 1px solid #d8cfbf;
+      background: rgba(251,248,242,0.72);
+      max-width: 640px;
+      backdrop-filter: blur(4px);
+    }
+    .practice-tag {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.68rem;
+      color: #7a5f45;
+      background: #efe6d5;
+      padding: 4px 8px;
+      border-radius: 3px;
+      white-space: nowrap;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .practice-banner p {
+      font-size: 0.86rem;
+      line-height: 1.75;
+      color: #5c5751;
     }
 
     /* Hero */
@@ -203,18 +253,18 @@
     }
     .hero-role {
       font-size: clamp(1.05rem, 2.1vw, 1.35rem);
-      line-height: 1.7;
+      line-height: 1.75;
       color: #3f3d3a;
       max-width: 620px;
       margin-bottom: 10px;
     }
     .hero-role .aside {
-      font-family: 'DM Mono', monospace;
+      font-family: 'DM Mono', 'Noto Sans Thai', monospace;
       font-size: 0.84em;
       color: var(--ink-muted);
     }
     .hero-sub {
-      font-family: 'DM Mono', monospace;
+      font-family: 'DM Mono', 'Noto Sans Thai', monospace;
       font-size: 0.84rem;
       color: var(--ink-muted);
       margin-bottom: 34px;
@@ -253,20 +303,13 @@
       background: var(--ink);
       color: var(--paper);
     }
-    .btn-primary:hover {
-      transform: translateY(-2px);
-      background: #343330;
-    }
+    .btn-primary:hover { transform: translateY(-2px); background: #343330; }
     .btn-ghost {
       background: transparent;
       border-color: var(--line-strong);
       color: var(--ink);
     }
-    .btn-ghost:hover {
-      transform: translateY(-2px);
-      border-color: var(--ink);
-      background: rgba(30,29,26,0.03);
-    }
+    .btn-ghost:hover { transform: translateY(-2px); border-color: var(--ink); background: rgba(30,29,26,0.03); }
 
     .hero-side {
       justify-self: start;
@@ -325,30 +368,17 @@
       line-height: 1.7;
     }
     .note-foot button {
-      background: none;
-      border: none;
-      padding: 0;
-      margin: 0;
-      font: inherit;
-      color: var(--ink);
-      text-decoration: underline;
-      text-underline-offset: 3px;
-      cursor: pointer;
+      background: none; border: none; padding: 0; margin: 0;
+      font: inherit; color: var(--ink);
+      text-decoration: underline; text-underline-offset: 3px; cursor: pointer;
     }
-
     .scroll-cue {
       position: absolute;
-      left: 28px;
-      bottom: 28px;
+      left: 28px; bottom: 28px;
       font-family: 'DM Mono', monospace;
-      font-size: 0.72rem;
-      color: var(--ink-muted);
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      writing-mode: vertical-rl;
-      transform: rotate(180deg);
-      letter-spacing: 0.08em;
+      font-size: 0.72rem; color: var(--ink-muted);
+      display: flex; align-items: center; gap: 12px;
+      writing-mode: vertical-rl; transform: rotate(180deg); letter-spacing: 0.08em;
     }
     .scroll-cue .tick {
       width: 1px; height: 42px;
@@ -362,515 +392,139 @@
     }
 
     /* Sections */
-    .section {
-      padding: 104px 0;
-      position: relative;
-    }
+    .section { padding: 104px 0; position: relative; }
     .section-border { border-top: 1px solid var(--line); }
     .section-head {
       display: grid;
       grid-template-columns: minmax(0, 280px) minmax(0, 1fr);
-      gap: 40px;
-      margin-bottom: 44px;
-      align-items: start;
+      gap: 40px; margin-bottom: 44px; align-items: start;
     }
     .section-label {
       font-family: 'DM Mono', monospace;
-      font-size: 0.78rem;
-      color: var(--ink-muted);
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      padding-top: 10px;
+      font-size: 0.78rem; color: var(--ink-muted);
+      display: flex; align-items: center; gap: 14px; padding-top: 10px;
     }
-    .section-label::before {
-      content: '';
-      width: 18px;
-      height: 1px;
-      background: var(--ink-muted);
-    }
+    .section-label::before { content: ''; width: 18px; height: 1px; background: var(--ink-muted); }
     .section-title {
-      font-family: 'Instrument Serif', Georgia, serif;
+      font-family: 'Instrument Serif', 'Noto Sans Thai', Georgia, serif;
       font-size: clamp(2.2rem, 5.2vw, 4.1rem);
-      line-height: 1.02;
-      letter-spacing: -0.03em;
-      font-weight: 400;
-      max-width: 820px;
+      line-height: 1.08; letter-spacing: -0.03em; font-weight: 400; max-width: 820px;
     }
-    .section-title em {
-      font-style: italic;
-      color: #66645f;
-    }
+    .section-title em { font-style: italic; color: #66645f; }
     .section-intro {
-      margin-top: 18px;
-      color: var(--ink-muted);
-      font-size: 1rem;
-      line-height: 1.85;
-      max-width: 640px;
+      margin-top: 18px; color: var(--ink-muted);
+      font-size: 1rem; line-height: 1.85; max-width: 660px;
     }
 
     /* About */
-    .about-layout {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
-      gap: 56px;
-      align-items: start;
-    }
-    .about-text p {
-      font-size: 1.06rem;
-      line-height: 1.9;
-      color: #3f3d3a;
-      margin-bottom: 20px;
-      max-width: 640px;
-    }
-    .about-text p strong {
-      font-weight: 500;
-      color: var(--ink);
-    }
+    .about-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr); gap: 56px; align-items: start; }
+    .about-text p { font-size: 1.06rem; line-height: 1.95; color: #3f3d3a; margin-bottom: 20px; max-width: 640px; }
+    .about-text p strong { font-weight: 500; color: var(--ink); }
     .about-text .pull {
-      font-family: 'Instrument Serif', Georgia, serif;
-      font-size: 1.7rem;
-      line-height: 1.45;
-      color: var(--ink);
-      margin-bottom: 24px;
-      max-width: 620px;
+      font-family: 'Instrument Serif', 'Noto Sans Thai', Georgia, serif;
+      font-size: 1.7rem; line-height: 1.5; color: var(--ink); margin-bottom: 24px; max-width: 620px;
     }
-    .about-text code {
-      font-family: 'DM Mono', monospace;
-      font-size: 0.86em;
-      background: #ece7dc;
-      padding: 2px 7px;
-      border-radius: 4px;
-      color: #4f4d49;
-    }
-    .about-facts {
-      margin-top: 28px;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px 18px;
-      font-family: 'DM Mono', monospace;
-      font-size: 0.78rem;
-      color: var(--ink-muted);
-    }
-    .about-facts span {
-      padding-bottom: 4px;
-      border-bottom: 1px solid #d8d2c7;
-    }
-    .note-card {
-      background: var(--card);
-      border: 1px solid var(--line);
-      padding: 28px;
-      position: relative;
-    }
-    .note-card::before {
-      content: 'working notes';
-      position: absolute;
-      top: -10px;
-      left: 20px;
-      background: var(--paper);
-      padding: 0 10px;
-      font-family: 'DM Mono', monospace;
-      font-size: 0.7rem;
-      color: var(--ink-muted);
-      letter-spacing: 0.03em;
-    }
-    .note-list {
-      list-style: none;
-      font-family: 'DM Mono', monospace;
-      font-size: 0.82rem;
-      line-height: 1.9;
-      color: #4a4845;
-    }
-    .note-list li {
-      padding: 10px 0;
-      border-bottom: 1px dashed #ddd7cb;
-      display: grid;
-      grid-template-columns: 110px 1fr;
-      gap: 16px;
-    }
+    .about-text code { font-family: 'DM Mono', monospace; font-size: 0.86em; background: #ece7dc; padding: 2px 7px; border-radius: 4px; color: #4f4d49; }
+    .about-facts { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 10px 18px; font-family: 'DM Mono', 'Noto Sans Thai', monospace; font-size: 0.78rem; color: var(--ink-muted); }
+    .about-facts span { padding-bottom: 4px; border-bottom: 1px solid #d8d2c7; }
+    .note-card { background: var(--card); border: 1px solid var(--line); padding: 28px; position: relative; }
+    .note-card::before { content: attr(data-label); position: absolute; top: -10px; left: 20px; background: var(--paper); padding: 0 10px; font-family: 'DM Mono', 'Noto Sans Thai', monospace; font-size: 0.7rem; color: var(--ink-muted); letter-spacing: 0.03em; }
+    .note-list { list-style: none; font-family: 'DM Mono', 'Noto Sans Thai', monospace; font-size: 0.82rem; line-height: 1.9; color: #4a4845; }
+    .note-list li { padding: 10px 0; border-bottom: 1px dashed #ddd7cb; display: grid; grid-template-columns: 110px 1fr; gap: 16px; }
     .note-list li:last-child { border-bottom: none; padding-bottom: 0; }
     .note-list .nk { color: var(--ink-muted); }
     .note-list .nv { color: var(--ink); }
     .note-list .nv.good { color: var(--moss); }
-    .note-aside {
-      margin-top: 18px;
-      font-size: 0.92rem;
-      line-height: 1.75;
-      color: var(--ink-muted);
-      padding-top: 18px;
-      border-top: 1px solid var(--line);
-    }
-    .note-aside em { color: var(--ink); font-style: italic; font-family: 'Instrument Serif', Georgia, serif; font-size: 1.1em; }
+    .note-aside { margin-top: 18px; font-size: 0.92rem; line-height: 1.75; color: var(--ink-muted); padding-top: 18px; border-top: 1px solid var(--line); }
+    .note-aside em { color: var(--ink); font-style: italic; font-family: 'Instrument Serif', 'Noto Sans Thai', Georgia, serif; font-size: 1.1em; }
 
     /* Work */
-    .work-list {
-      display: flex;
-      flex-direction: column;
-    }
-    .work-item {
-      display: grid;
-      grid-template-columns: 72px minmax(0, 0.9fr) minmax(0, 1.1fr) auto;
-      gap: 24px;
-      padding: 28px 0;
-      border-bottom: 1px solid var(--line);
-      align-items: start;
-      transition: background .25s, padding-left .25s, padding-right .25s, margin .25s;
-    }
+    .work-list { display: flex; flex-direction: column; }
+    .work-item { display: grid; grid-template-columns: 72px minmax(0, 0.9fr) minmax(0, 1.1fr) auto; gap: 24px; padding: 28px 0; border-bottom: 1px solid var(--line); align-items: start; transition: background .25s, padding-left .25s, padding-right .25s, margin .25s; }
     .work-item:first-child { border-top: 1px solid var(--line); }
-    .work-item:hover {
-      background: rgba(251,248,242,0.7);
-      padding-left: 16px;
-      padding-right: 16px;
-      margin-left: -16px;
-      margin-right: -16px;
-    }
-    .work-index {
-      font-family: 'DM Mono', monospace;
-      font-size: 0.78rem;
-      color: var(--ink-muted);
-      padding-top: 6px;
-    }
-    .work-name {
-      font-family: 'Instrument Serif', Georgia, serif;
-      font-size: 2rem;
-      line-height: 1.1;
-      letter-spacing: -0.02em;
-      font-weight: 400;
-    }
-    .work-name span {
-      display: block;
-      font-family: 'DM Sans', sans-serif;
-      font-size: 0.78rem;
-      color: var(--ink-muted);
-      margin-top: 10px;
-      letter-spacing: 0;
-    }
-    .work-desc {
-      color: var(--ink-muted);
-      line-height: 1.8;
-      font-size: 0.96rem;
-      max-width: 520px;
-      padding-top: 4px;
-    }
-    .work-meta {
-      text-align: right;
-      padding-top: 6px;
-    }
-    .work-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      justify-content: flex-end;
-      max-width: 220px;
-    }
-    .work-tags span {
-      font-family: 'DM Mono', monospace;
-      font-size: 0.7rem;
-      color: var(--ink-muted);
-      padding: 5px 0;
-      border-bottom: 1px solid #d8d2c7;
-    }
-    .work-foot {
-      margin-top: 28px;
-      font-size: 0.92rem;
-      color: var(--ink-muted);
-    }
-    .work-foot a {
-      color: var(--ink);
-      text-decoration: underline;
-      text-underline-offset: 4px;
-      text-decoration-color: var(--line-strong);
-    }
+    .work-item:hover { background: rgba(251,248,242,0.7); padding-left: 16px; padding-right: 16px; margin-left: -16px; margin-right: -16px; }
+    .work-index { font-family: 'DM Mono', monospace; font-size: 0.78rem; color: var(--ink-muted); padding-top: 6px; }
+    .work-name { font-family: 'Instrument Serif', Georgia, serif; font-size: 2rem; line-height: 1.1; letter-spacing: -0.02em; font-weight: 400; }
+    .work-name span { display: block; font-family: 'DM Sans', 'Noto Sans Thai', sans-serif; font-size: 0.78rem; color: var(--ink-muted); margin-top: 10px; letter-spacing: 0; }
+    .work-desc { color: var(--ink-muted); line-height: 1.85; font-size: 0.96rem; max-width: 520px; padding-top: 4px; }
+    .work-meta { text-align: right; padding-top: 6px; }
+    .work-tags { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; max-width: 220px; }
+    .work-tags span { font-family: 'DM Mono', monospace; font-size: 0.7rem; color: var(--ink-muted); padding: 5px 0; border-bottom: 1px solid #d8d2c7; }
+    .work-foot { margin-top: 28px; font-size: 0.92rem; color: var(--ink-muted); }
+    .work-foot a { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--line-strong); }
     .work-foot a:hover { text-decoration-color: var(--ink); }
 
     /* Capabilities */
-    .cap-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 0;
-      border-top: 1px solid var(--line);
-      border-bottom: 1px solid var(--line);
-    }
-    .cap-col {
-      padding: 28px 32px 28px 0;
-      margin-right: 32px;
-      border-right: 1px solid var(--line);
-    }
-    .cap-col:last-child {
-      border-right: none;
-      margin-right: 0;
-      padding-right: 0;
-      padding-left: 32px;
-    }
-    .cap-col:nth-child(2) {
-      padding-left: 32px;
-      padding-right: 32px;
-    }
-    .cap-name {
-      font-family: 'DM Mono', monospace;
-      font-size: 0.78rem;
-      color: var(--ink-muted);
-      margin-bottom: 18px;
-      display: flex;
-      align-items: baseline;
-      gap: 10px;
-    }
-    .cap-name strong {
-      font-family: 'Instrument Serif', Georgia, serif;
-      font-size: 1.7rem;
-      font-weight: 400;
-      color: var(--ink);
-      letter-spacing: -0.02em;
-    }
-    .cap-desc {
-      color: var(--ink-muted);
-      font-size: 0.92rem;
-      line-height: 1.75;
-      margin-bottom: 20px;
-      max-width: 300px;
-    }
-    .cap-list {
-      list-style: none;
-    }
-    .cap-list li {
-      padding: 9px 0;
-      border-bottom: 1px solid #e5dfd4;
-      font-size: 0.9rem;
-      color: #3f3d3a;
-      display: flex;
-      align-items: baseline;
-      gap: 10px;
-    }
+    .cap-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .cap-col { padding: 28px 32px 28px 0; margin-right: 32px; border-right: 1px solid var(--line); }
+    .cap-col:last-child { border-right: none; margin-right: 0; padding-right: 0; padding-left: 32px; }
+    .cap-col:nth-child(2) { padding-left: 32px; padding-right: 32px; }
+    .cap-name { font-family: 'DM Mono', monospace; font-size: 0.78rem; color: var(--ink-muted); margin-bottom: 18px; display: flex; align-items: baseline; gap: 10px; }
+    .cap-name strong { font-family: 'Instrument Serif', 'Noto Sans Thai', Georgia, serif; font-size: 1.7rem; font-weight: 400; color: var(--ink); letter-spacing: -0.02em; }
+    .cap-desc { color: var(--ink-muted); font-size: 0.92rem; line-height: 1.75; margin-bottom: 20px; max-width: 300px; }
+    .cap-list { list-style: none; }
+    .cap-list li { padding: 9px 0; border-bottom: 1px solid #e5dfd4; font-size: 0.9rem; color: #3f3d3a; display: flex; align-items: baseline; gap: 10px; }
     .cap-list li:last-child { border-bottom: none; }
-    .cap-list li::before {
-      content: '';
-      width: 12px;
-      height: 1px;
-      background: var(--moss);
-      flex-shrink: 0;
-      position: relative;
-      top: -0.25em;
-    }
+    .cap-list li::before { content: ''; width: 12px; height: 1px; background: var(--moss); flex-shrink: 0; position: relative; top: -0.25em; }
 
-    /* Small stats strip */
-    .stat-strip {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 24px;
-      padding: 44px 0;
-      border-bottom: 1px solid var(--line);
-    }
+    /* Stats */
+    .stat-strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; padding: 44px 0; border-bottom: 1px solid var(--line); }
     .stat { padding-right: 20px; }
-    .stat-value {
-      font-family: 'Instrument Serif', Georgia, serif;
-      font-size: 2.6rem;
-      line-height: 1;
-      color: var(--ink);
-      letter-spacing: -0.02em;
-      margin-bottom: 10px;
-    }
-    .stat-value span {
-      font-size: 0.65em;
-      color: var(--ink-muted);
-      margin-left: 2px;
-    }
-    .stat-label {
-      font-family: 'DM Mono', monospace;
-      font-size: 0.72rem;
-      color: var(--ink-muted);
-      line-height: 1.7;
-    }
+    .stat-value { font-family: 'Instrument Serif', Georgia, serif; font-size: 2.6rem; line-height: 1; color: var(--ink); letter-spacing: -0.02em; margin-bottom: 10px; }
+    .stat-value span { font-size: 0.65em; color: var(--ink-muted); margin-left: 2px; }
+    .stat-label { font-family: 'DM Mono', 'Noto Sans Thai', monospace; font-size: 0.72rem; color: var(--ink-muted); line-height: 1.7; }
 
     /* Contact */
-    .contact-layout {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
-      gap: 56px;
-      align-items: start;
-    }
-    .contact-lead {
-      font-size: 1.05rem;
-      line-height: 1.9;
-      color: #3f3d3a;
-      max-width: 480px;
-      margin-bottom: 28px;
-    }
-    .contact-lead .small-joke {
-      color: var(--ink-muted);
-      font-family: 'DM Mono', monospace;
-      font-size: 0.84em;
-    }
-    .contact-links {
-      display: flex;
-      flex-direction: column;
-    }
-    .contact-link {
-      display: grid;
-      grid-template-columns: 90px 1fr auto;
-      gap: 16px;
-      align-items: baseline;
-      padding: 18px 0;
-      border-bottom: 1px solid var(--line);
-      transition: padding-left .2s, color .2s;
-    }
+    .contact-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr); gap: 56px; align-items: start; }
+    .contact-lead { font-size: 1.05rem; line-height: 1.9; color: #3f3d3a; max-width: 480px; margin-bottom: 28px; }
+    .contact-lead .small-joke { color: var(--ink-muted); font-family: 'DM Mono', 'Noto Sans Thai', monospace; font-size: 0.84em; }
+    .contact-links { display: flex; flex-direction: column; }
+    .contact-link { display: grid; grid-template-columns: 90px 1fr auto; gap: 16px; align-items: baseline; padding: 18px 0; border-bottom: 1px solid var(--line); transition: padding-left .2s, color .2s; }
     .contact-link:first-child { border-top: 1px solid var(--line); }
     .contact-link:hover { padding-left: 6px; }
-    .contact-link .cl-type {
-      font-family: 'DM Mono', monospace;
-      font-size: 0.74rem;
-      color: var(--ink-muted);
-    }
-    .contact-link .cl-val {
-      font-size: 1rem;
-      color: var(--ink);
-      word-break: break-word;
-    }
-    .contact-link .cl-arrow {
-      color: var(--ink-muted);
-      font-size: 0.9rem;
-      transition: transform .2s, color .2s;
-    }
+    .contact-link .cl-type { font-family: 'DM Mono', monospace; font-size: 0.74rem; color: var(--ink-muted); }
+    .contact-link .cl-val { font-size: 1rem; color: var(--ink); word-break: break-word; }
+    .contact-link .cl-arrow { color: var(--ink-muted); font-size: 0.9rem; transition: transform .2s, color .2s; }
     .contact-link:hover .cl-arrow { transform: translateX(4px); color: var(--ink); }
-    .copy-block {
-      background: var(--card);
-      border: 1px solid var(--line);
-      padding: 28px;
-    }
-    .copy-label {
-      font-family: 'DM Mono', monospace;
-      font-size: 0.72rem;
-      color: var(--ink-muted);
-      margin-bottom: 14px;
-    }
-    .copy-email {
-      font-family: 'Instrument Serif', Georgia, serif;
-      font-size: clamp(1.6rem, 3.2vw, 2.4rem);
-      line-height: 1.2;
-      letter-spacing: -0.02em;
-      margin-bottom: 22px;
-      word-break: break-word;
-    }
-    .copy-actions {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-      flex-wrap: wrap;
-    }
-    .copy-btn {
-      font-family: 'DM Mono', monospace;
-      font-size: 0.78rem;
-      padding: 12px 18px;
-      background: transparent;
-      color: var(--ink);
-      border: 1px solid var(--line-strong);
-      border-radius: 4px;
-      cursor: pointer;
-      transition: background .2s, border-color .2s;
-    }
-    .copy-btn:hover {
-      background: var(--ink);
-      color: var(--paper);
-      border-color: var(--ink);
-    }
-    .copy-status {
-      font-family: 'DM Mono', monospace;
-      font-size: 0.74rem;
-      color: var(--moss);
-      min-height: 1.2em;
-    }
-    .copy-note {
-      margin-top: 22px;
-      padding-top: 18px;
-      border-top: 1px solid var(--line);
-      font-size: 0.86rem;
-      line-height: 1.75;
-      color: var(--ink-muted);
-    }
+    .copy-block { background: var(--card); border: 1px solid var(--line); padding: 28px; }
+    .copy-label { font-family: 'DM Mono', monospace; font-size: 0.72rem; color: var(--ink-muted); margin-bottom: 14px; }
+    .copy-email { font-family: 'Instrument Serif', Georgia, serif; font-size: clamp(1.6rem, 3.2vw, 2.4rem); line-height: 1.2; letter-spacing: -0.02em; margin-bottom: 22px; word-break: break-word; }
+    .copy-actions { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+    .copy-btn { font-family: 'DM Mono', 'Noto Sans Thai', monospace; font-size: 0.78rem; padding: 12px 18px; background: transparent; color: var(--ink); border: 1px solid var(--line-strong); border-radius: 4px; cursor: pointer; transition: background .2s, border-color .2s; }
+    .copy-btn:hover { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+    .copy-status { font-family: 'DM Mono', 'Noto Sans Thai', monospace; font-size: 0.74rem; color: var(--moss); min-height: 1.2em; }
+    .copy-note { margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--line); font-size: 0.86rem; line-height: 1.75; color: var(--ink-muted); }
 
     /* Footer */
-    footer {
-      padding: 28px 0 44px;
-      border-top: 1px solid var(--line);
-      font-family: 'DM Mono', monospace;
-      font-size: 0.74rem;
-      color: var(--ink-muted);
-    }
-    .footer-inner {
-      display: flex;
-      justify-content: space-between;
-      gap: 16px;
-      flex-wrap: wrap;
-      align-items: center;
-    }
-    .footer-inner button {
-      background: none;
-      border: none;
-      padding: 0;
-      font: inherit;
-      color: var(--ink-muted);
-      cursor: pointer;
-      text-decoration: underline;
-      text-underline-offset: 3px;
-    }
+    footer { padding: 28px 0 44px; border-top: 1px solid var(--line); font-family: 'DM Mono', 'Noto Sans Thai', monospace; font-size: 0.74rem; color: var(--ink-muted); }
+    .footer-inner { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; align-items: flex-start; }
+    .footer-left { display: flex; flex-direction: column; gap: 10px; max-width: 720px; }
+    .footer-disclaimer { color: #7a7771; line-height: 1.8; font-size: 0.72rem; }
+    .footer-disclaimer strong { color: #66635d; font-weight: 500; }
+    .footer-inner button { background: none; border: none; padding: 0; font: inherit; color: var(--ink-muted); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
     .footer-inner button:hover { color: var(--ink); }
 
     /* Reveal */
-    .reveal {
-      opacity: 0;
-      transform: translateY(18px);
-      transition: opacity .7s ease, transform .7s ease;
-    }
-    .reveal.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
+    .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
 
     /* Toast */
-    .toast {
-      position: fixed;
-      bottom: 24px;
-      left: 50%;
-      transform: translateX(-50%) translateY(16px);
-      background: #1e1d1a;
-      color: #f5f1e8;
-      padding: 14px 20px;
-      border-radius: 6px;
-      font-family: 'DM Mono', monospace;
-      font-size: 0.78rem;
-      z-index: 200;
-      opacity: 0;
-      transition: all .25s;
-      pointer-events: none;
-      max-width: min(560px, calc(100% - 48px));
-      text-align: center;
-      line-height: 1.6;
-    }
-    .toast.show {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
-    }
+    .toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(16px); background: #1e1d1a; color: #f5f1e8; padding: 14px 20px; border-radius: 6px; font-family: 'DM Mono', 'Noto Sans Thai', monospace; font-size: 0.78rem; z-index: 200; opacity: 0; transition: all .25s; pointer-events: none; max-width: min(560px, calc(100% - 48px)); text-align: center; line-height: 1.6; }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
     /* Responsive */
     @media (max-width: 980px) {
       .hero-layout { grid-template-columns: 1fr; gap: 36px; }
-      .hero-side { justify-self: start; width: min(100%, 440px); }
+      .hero-side { justify-self: start; width: min(100%, 440px); max-width: 440px; }
       .section-head { grid-template-columns: 1fr; gap: 14px; }
       .section-label { padding-top: 0; }
       .about-layout { grid-template-columns: 1fr; gap: 36px; }
-      .work-item {
-        grid-template-columns: 56px minmax(0, 1fr);
-        gap: 10px 20px;
-      }
+      .work-item { grid-template-columns: 56px minmax(0, 1fr); gap: 10px 20px; }
       .work-desc { grid-column: 2; }
       .work-meta { grid-column: 2; text-align: left; }
       .work-tags { justify-content: flex-start; max-width: none; }
       .cap-grid { grid-template-columns: 1fr; border-bottom: none; }
-      .cap-col {
-        padding: 28px 0;
-        margin-right: 0;
-        border-right: none;
-        border-bottom: 1px solid var(--line);
-      }
+      .cap-col { padding: 28px 0; margin-right: 0; border-right: none; border-bottom: 1px solid var(--line); }
       .cap-col:last-child { padding-left: 0; border-bottom: 1px solid var(--line); }
       .cap-col:nth-child(2) { padding-left: 0; padding-right: 0; }
       .contact-layout { grid-template-columns: 1fr; gap: 36px; }
@@ -880,19 +534,7 @@
     @media (max-width: 720px) {
       .wrap { width: min(1180px, calc(100% - 40px)); }
       .menu-btn { display: inline-flex; align-items: center; justify-content: center; }
-      .nav-links {
-        position: absolute;
-        top: calc(100% + 10px);
-        left: 20px; right: 20px;
-        background: rgba(251,248,242,0.96);
-        border: 1px solid var(--line);
-        border-radius: 8px;
-        padding: 18px;
-        flex-direction: column;
-        gap: 12px;
-        display: none;
-        backdrop-filter: blur(10px);
-      }
+      .nav-links { position: absolute; top: calc(100% + 10px); left: 20px; right: 20px; background: rgba(251,248,242,0.96); border: 1px solid var(--line); border-radius: 8px; padding: 18px; flex-direction: column; gap: 12px; display: none; backdrop-filter: blur(10px); align-items: flex-start; }
       .nav-links.open { display: flex; }
       .nav-note { display: none; }
       .hero { min-height: auto; padding: 128px 0 56px; align-items: flex-start; }
@@ -910,14 +552,10 @@
       .btn { width: 100%; justify-content: center; }
       .contact-link { grid-template-columns: 1fr auto; }
       .contact-link .cl-type { grid-column: 1 / -1; }
+      .practice-banner { flex-direction: column; }
     }
     @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: 0.01ms !important;
-        scroll-behavior: auto !important;
-      }
+      *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
       .reveal { opacity: 1; transform: none; }
     }
   </style>
@@ -934,12 +572,15 @@
         </a>
         <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">menu</button>
         <ul class="nav-links" id="navLinks">
-          <li><a href="#about">About</a></li>
-          <li><a href="#work">Work</a></li>
-          <li><a href="#capabilities">Capabilities</a></li>
-          <li><a href="#contact">Contact</a></li>
+          <li><a href="#about" data-i18n="nav.about">About</a></li>
+          <li><a href="#work" data-i18n="nav.work">Work</a></li>
+          <li><a href="#capabilities" data-i18n="nav.capabilities">Capabilities</a></li>
+          <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
         </ul>
-        <div class="nav-note"><span>available</span> / for good projects</div>
+        <div class="nav-right">
+          <div class="nav-note"><span data-i18n="nav.noteA">practice build</span> <span style="color:var(--ink-muted)">/</span> <span data-i18n="nav.noteB" style="color:var(--ink-muted)">not a real portfolio</span></div>
+          <button class="lang-btn" id="langBtn" type="button" aria-label="Switch language">TH</button>
+        </div>
       </div>
     </header>
 
@@ -947,86 +588,81 @@
       <section class="hero">
         <div class="wrap hero-layout">
           <div class="hero-copy">
-            <p class="kicker"><span class="kicker-line" aria-hidden="true"></span>Fullstack developer <em>/</em> based on planet Earth</p>
+            <p class="kicker"><span class="kicker-line" aria-hidden="true"></span><span data-i18n="hero.kicker">Fullstack developer</span> <em>/</em> <span data-i18n="hero.kicker2">practice project</span></p>
             <h1>xsornz<span class="italic">.</span></h1>
             <p class="hero-role">
-              I build web products from interface to database.
-              <span class="aside">(The bugs are mostly on purpose. Mostly.)</span>
+              <span data-i18n="hero.role">I build web products from interface to database.</span>
+              <span class="aside" data-i18n="hero.aside">(The bugs are mostly on purpose. Mostly.)</span>
             </p>
             <p class="hero-sub"><span id="typed"></span><span class="typing-caret" aria-hidden="true"></span></p>
             <div class="hero-actions">
-              <a class="btn btn-primary" href="#work">See selected work</a>
-              <a class="btn btn-ghost" href="#contact">Start a conversation</a>
+              <a class="btn btn-primary" href="#work" data-i18n="hero.cta1">See selected work</a>
+              <a class="btn btn-ghost" href="#contact" data-i18n="hero.cta2">Start a conversation</a>
+            </div>
+            <div class="practice-banner">
+              <span class="practice-tag" data-i18n="banner.tag">practice project</span>
+              <p data-i18n="banner.text">This website was made for practice and learning. It does not represent the real abilities, work history, or services of the site owner.</p>
             </div>
           </div>
           <div class="hero-side">
             <div class="desk-note" aria-label="Current status">
               <div class="desk-note-title">
-                <span>desk note</span>
-                <span class="live">online</span>
+                <span data-i18n="note.title">desk note</span>
+                <span class="live" data-i18n="note.live">online</span>
               </div>
               <div class="note-row">
-                <span class="k">current mood</span>
-                <span class="v" id="moodText">building something</span>
+                <span class="k" data-i18n="note.mood">current mood</span>
+                <span class="v" id="moodText" data-i18n="note.moodVal">building something</span>
               </div>
               <div class="note-row">
-                <span class="k">bugs introduced</span>
+                <span class="k" data-i18n="note.bugs">bugs introduced</span>
                 <span class="v rust" id="bugCount">0</span>
               </div>
               <div class="note-row">
-                <span class="k">bugs resolved</span>
+                <span class="k" data-i18n="note.fixes">bugs resolved</span>
                 <span class="v moss" id="fixCount">0</span>
               </div>
               <div class="note-row">
-                <span class="k">printer fixes</span>
-                <span class="v">no.</span>
+                <span class="k" data-i18n="note.printer">printer fixes</span>
+                <span class="v" data-i18n="note.printerVal">no.</span>
               </div>
-              <p class="note-foot">The counter is a joke. <button type="button" id="jokeBtn">The anxiety is real.</button></p>
+              <p class="note-foot"><span data-i18n="note.foot">The counter is a joke.</span> <button type="button" id="jokeBtn" data-i18n="note.footBtn">The anxiety is real.</button></p>
             </div>
           </div>
         </div>
-        <div class="scroll-cue" aria-hidden="true"><span class="tick"></span><span>scroll</span></div>
+        <div class="scroll-cue" aria-hidden="true"><span class="tick"></span><span data-i18n="hero.scroll">scroll</span></div>
       </section>
 
       <section class="section section-border" id="about">
         <div class="wrap">
           <div class="section-head reveal">
-            <p class="section-label">01 / about</p>
+            <p class="section-label">01 / <span data-i18n="about.label">about</span></p>
             <div>
-              <h2 class="section-title">A developer who cares about <em>how it feels.</em></h2>
+              <h2 class="section-title" data-i18n="about.title">A developer who cares about <em>how it feels.</em></h2>
             </div>
           </div>
           <div class="about-layout">
             <div class="about-text reveal">
-              <p class="pull">I like software that is useful, calm to use, and a little bit memorable.</p>
-              <p>
-                I'm <strong>xsornz</strong>, a fullstack developer. I work across the messy middle where
-                interfaces meet APIs, and APIs meet reality. My favorite projects are the ones where the
-                details matter: the flow, the speed, the small copy, the thing that makes someone smile
-                instead of sigh.
-              </p>
-              <p>
-                I can build the pretty part, the logical part, and the "why is this broken in production"
-                part. I also have a healthy relationship with <code>console.log</code>, which is a lie,
-                but a productive one.
-              </p>
+              <p class="pull" data-i18n="about.pull">I like software that is useful, calm to use, and a little bit memorable.</p>
+              <p data-i18n="about.p1">I'm <strong>xsornz</strong>, a fullstack developer. I work across the messy middle where interfaces meet APIs, and APIs meet reality. My favorite projects are the ones where the details matter: the flow, the speed, the small copy, the thing that makes someone smile instead of sigh.</p>
+              <p data-i18n="about.p2">I can build the pretty part, the logical part, and the "why is this broken in production" part. I also have a healthy relationship with <code>console.log</code>, which is a lie, but a productive one.</p>
               <div class="about-facts">
-                <span>fullstack by habit</span>
-                <span>frontend by taste</span>
-                <span>backend by necessity</span>
-                <span>powered by noodles</span>
+                <span data-i18n="about.fact1">fullstack by habit</span>
+                <span data-i18n="about.fact2">frontend by taste</span>
+                <span data-i18n="about.fact3">backend by necessity</span>
+                <span data-i18n="about.fact4">powered by noodles</span>
               </div>
             </div>
-            <div class="note-card reveal">
+            <div class="note-card reveal" data-label="working notes" id="noteCard">
               <ul class="note-list">
-                <li><span class="nk">name</span><span class="nv">xsornz</span></li>
-                <li><span class="nk">role</span><span class="nv">Fullstack developer</span></li>
-                <li><span class="nk">likes</span><span class="nv">clean UI, honest APIs, dumb jokes</span></li>
-                <li><span class="nk">dislikes</span><span class="nv">"works on my machine"</span></li>
-                <li><span class="nk">superpower</span><span class="nv good">making chaos look intentional</span></li>
-                <li><span class="nk">status</span><span class="nv">probably building something</span></li>
+                <li><span class="nk" data-i18n="card.nameK">name</span><span class="nv">xsornz</span></li>
+                <li><span class="nk" data-i18n="card.roleK">role</span><span class="nv" data-i18n="card.roleV">Fullstack developer</span></li>
+                <li><span class="nk" data-i18n="card.likesK">likes</span><span class="nv" data-i18n="card.likesV">clean UI, honest APIs, dumb jokes</span></li>
+                <li><span class="nk" data-i18n="card.dislikesK">dislikes</span><span class="nv" data-i18n="card.dislikesV">"works on my machine"</span></li>
+                <li><span class="nk" data-i18n="card.superK">superpower</span><span class="nv good" data-i18n="card.superV">making chaos look intentional</span></li>
+                <li><span class="nk" data-i18n="card.statusK">status</span><span class="nv" data-i18n="card.statusV">probably building something</span></li>
               </ul>
-              <p class="note-aside">Design philosophy: <em>make it work, make it clear, then make it charming.</em></p>
+              <p class="note-aside" data-i18n="card.aside">Design philosophy: <em>make it work, make it clear, then make it charming.</em></p>
             </div>
           </div>
         </div>
@@ -1035,10 +671,10 @@
       <section class="section section-border" id="work">
         <div class="wrap">
           <div class="section-head reveal">
-            <p class="section-label">02 / selected work</p>
+            <p class="section-label">02 / <span data-i18n="work.label">selected work</span></p>
             <div>
-              <h2 class="section-title">A few things built <em>instead of sleeping.</em></h2>
-              <p class="section-intro">Some real, some hypothetical, all painfully plausible. Ask me which is which and I'll answer with professional confidence.</p>
+              <h2 class="section-title" data-i18n="work.title">A few things built <em>instead of sleeping.</em></h2>
+              <p class="section-intro" data-i18n="work.intro">Sample projects for this practice site (not real client work). They exist to show layout, tone, and structure.</p>
             </div>
           </div>
 
@@ -1047,14 +683,12 @@
               <div class="work-index">001</div>
               <div class="work-name">
                 ShopTillYouDrop
-                <span>e-commerce web app</span>
+                <span data-i18n="work.p1.type">e-commerce web app</span>
               </div>
-              <p class="work-desc">A store flow that makes buying feel easy and returning feel emotionally complicated. Product browsing, cart, checkout, auth, the usual commerce drama.</p>
+              <p class="work-desc" data-i18n="work.p1.desc">A store flow that makes buying feel easy and returning feel emotionally complicated. Product browsing, cart, checkout, auth, the usual commerce drama.</p>
               <div class="work-meta">
                 <div class="work-tags">
-                  <span>React</span>
-                  <span>Node.js</span>
-                  <span>MongoDB</span>
+                  <span>React</span><span>Node.js</span><span>MongoDB</span>
                 </div>
               </div>
             </article>
@@ -1063,14 +697,12 @@
               <div class="work-index">002</div>
               <div class="work-name">
                 YapApp
-                <span>real-time chat</span>
+                <span data-i18n="work.p2.type">real-time chat</span>
               </div>
-              <p class="work-desc">A chat app for people with a lot to say. Real-time messages, rooms, presence, and just enough restraint to not become a group-chat disaster.</p>
+              <p class="work-desc" data-i18n="work.p2.desc">A chat app for people with a lot to say. Real-time messages, rooms, presence, and just enough restraint to not become a group-chat disaster.</p>
               <div class="work-meta">
                 <div class="work-tags">
-                  <span>Next.js</span>
-                  <span>WebSocket</span>
-                  <span>Postgres</span>
+                  <span>Next.js</span><span>WebSocket</span><span>Postgres</span>
                 </div>
               </div>
             </article>
@@ -1079,48 +711,46 @@
               <div class="work-index">003</div>
               <div class="work-name">
                 DashBored
-                <span>analytics dashboard</span>
+                <span data-i18n="work.p3.type">analytics dashboard</span>
               </div>
-              <p class="work-desc">Turns boring numbers into charts people actually want to look at. Filters, summaries, and data views that don't feel like homework.</p>
+              <p class="work-desc" data-i18n="work.p3.desc">Turns boring numbers into charts people actually want to look at. Filters, summaries, and data views that don't feel like homework.</p>
               <div class="work-meta">
                 <div class="work-tags">
-                  <span>TypeScript</span>
-                  <span>REST API</span>
-                  <span>Charts</span>
+                  <span>TypeScript</span><span>REST API</span><span>Charts</span>
                 </div>
               </div>
             </article>
           </div>
 
-          <p class="work-foot reveal">Want the real repos and details? <a href="#contact">Ask nicely</a>. I'll be normal about it.</p>
+          <p class="work-foot reveal" data-i18n="work.foot">These are demo/project ideas for practice only. <a href="#contact">Say hi</a> if you want to talk about building something real.</p>
         </div>
       </section>
 
       <section class="section section-border" id="capabilities">
         <div class="wrap">
           <div class="section-head reveal">
-            <p class="section-label">03 / capabilities</p>
+            <p class="section-label">03 / <span data-i18n="cap.label">capabilities</span></p>
             <div>
-              <h2 class="section-title">Enough tools to be dangerous. <em>Responsibly.</em></h2>
-              <p class="section-intro">I care less about collecting buzzwords and more about picking the right tool for the job. Still, here are the buzzwords.</p>
+              <h2 class="section-title" data-i18n="cap.title">Enough tools to be dangerous. <em>Responsibly.</em></h2>
+              <p class="section-intro" data-i18n="cap.intro">A sample skill list for this practice page. It shows how the section could look, not a verified resume.</p>
             </div>
           </div>
 
           <div class="cap-grid reveal">
             <div class="cap-col">
-              <p class="cap-name"><strong>Interface</strong> <span>01</span></p>
-              <p class="cap-desc">The part people touch. It should be clear, fast, and not annoying.</p>
+              <p class="cap-name"><strong data-i18n="cap.c1.name">Interface</strong> <span>01</span></p>
+              <p class="cap-desc" data-i18n="cap.c1.desc">The part people touch. It should be clear, fast, and not annoying.</p>
               <ul class="cap-list">
                 <li>HTML / CSS</li>
                 <li>JavaScript / TypeScript</li>
                 <li>React / Next.js</li>
                 <li>Tailwind</li>
-                <li>Three.js (when the vibe demands it)</li>
+                <li data-i18n="cap.c1.li5">Three.js (when the vibe demands it)</li>
               </ul>
             </div>
             <div class="cap-col">
-              <p class="cap-name"><strong>Systems</strong> <span>02</span></p>
-              <p class="cap-desc">The part people don't see, but definitely feel when it breaks.</p>
+              <p class="cap-name"><strong data-i18n="cap.c2.name">Systems</strong> <span>02</span></p>
+              <p class="cap-desc" data-i18n="cap.c2.desc">The part people don't see, but definitely feel when it breaks.</p>
               <ul class="cap-list">
                 <li>Node.js / Express</li>
                 <li>REST APIs</li>
@@ -1130,8 +760,8 @@
               </ul>
             </div>
             <div class="cap-col">
-              <p class="cap-name"><strong>Workflow</strong> <span>03</span></p>
-              <p class="cap-desc">The glue, the habits, and the things that keep projects alive.</p>
+              <p class="cap-name"><strong data-i18n="cap.c3.name">Workflow</strong> <span>03</span></p>
+              <p class="cap-desc" data-i18n="cap.c3.desc">The glue, the habits, and the things that keep projects alive.</p>
               <ul class="cap-list">
                 <li>Git / GitHub</li>
                 <li>Docker</li>
@@ -1142,22 +772,22 @@
             </div>
           </div>
 
-          <div class="stat-strip reveal" aria-label="A few honest numbers">
+          <div class="stat-strip reveal" aria-label="A few playful numbers">
             <div class="stat">
               <div class="stat-value"><span class="count" data-target="99">0</span><span>%</span></div>
-              <p class="stat-label">runs on coffee and stubbornness</p>
+              <p class="stat-label" data-i18n="stat.1">runs on coffee and stubbornness</p>
             </div>
             <div class="stat">
               <div class="stat-value"><span class="count" data-target="3">0</span><span>am</span></div>
-              <p class="stat-label">peak "one more fix" hour</p>
+              <p class="stat-label" data-i18n="stat.2">peak "one more fix" hour</p>
             </div>
             <div class="stat">
               <div class="stat-value"><span class="count" data-target="100">0</span><span>+</span></div>
-              <p class="stat-label">tabs open, emotionally</p>
+              <p class="stat-label" data-i18n="stat.3">tabs open, emotionally</p>
             </div>
             <div class="stat">
               <div class="stat-value"><span class="count" data-target="0">0</span></div>
-              <p class="stat-label">printers fixed (boundaries)</p>
+              <p class="stat-label" data-i18n="stat.4">printers fixed (boundaries)</p>
             </div>
           </div>
         </div>
@@ -1166,17 +796,17 @@
       <section class="section section-border" id="contact">
         <div class="wrap">
           <div class="section-head reveal">
-            <p class="section-label">04 / contact</p>
+            <p class="section-label">04 / <span data-i18n="contact.label">contact</span></p>
             <div>
-              <h2 class="section-title">Got an idea? <em>Let's make it real.</em></h2>
+              <h2 class="section-title" data-i18n="contact.title">Got an idea? <em>Let's make it real.</em></h2>
             </div>
           </div>
 
           <div class="contact-layout">
             <div class="reveal">
               <p class="contact-lead">
-                If you need someone who can think through the product, build the thing, and still keep a sense of humor when CSS misbehaves, we should talk.
-                <span class="small-joke">(I'll bring the code. You bring the problem.)</span>
+                <span data-i18n="contact.lead">This is a practice page, but the contact section is here to show how a real one would look.</span>
+                <span class="small-joke" data-i18n="contact.joke">(I'll bring the code. You bring the problem.)</span>
               </p>
               <div class="contact-links">
                 <a class="contact-link" href="mailto:hello@xsornz.dev">
@@ -1193,13 +823,13 @@
             </div>
 
             <div class="copy-block reveal">
-              <p class="copy-label">quick copy</p>
+              <p class="copy-label" data-i18n="contact.copyLabel">quick copy</p>
               <p class="copy-email">hello@xsornz.dev</p>
               <div class="copy-actions">
-                <button class="copy-btn" id="copyEmailBtn" type="button">Copy email address</button>
+                <button class="copy-btn" id="copyEmailBtn" type="button" data-i18n="contact.copyBtn">Copy email address</button>
                 <span class="copy-status" id="copyStatus" aria-live="polite"></span>
               </div>
-              <p class="copy-note">No contact form because we both know it would end up in a void. A good old email works beautifully.</p>
+              <p class="copy-note" data-i18n="contact.copyNote">No contact form because we both know it would end up in a void. A good old email works beautifully.</p>
             </div>
           </div>
         </div>
@@ -1208,15 +838,18 @@
 
     <footer>
       <div class="wrap footer-inner">
-        <p>? <span id="year"></span> xsornz. made with care and a suspicious amount of caffeine.</p>
-        <button type="button" id="footerJoke">do not click</button>
+        <div class="footer-left">
+          <p>? <span id="year"></span> xsornz. <span data-i18n="footer.made">made with care and a suspicious amount of caffeine.</span></p>
+          <p class="footer-disclaimer" data-i18n="footer.disclaimer"><strong>Disclaimer:</strong> This website is a practice/learning project only. It does not represent the real skills, experience, or professional abilities of the site owner.</p>
+        </div>
+        <button type="button" id="footerJoke" data-i18n="footer.joke">do not click</button>
       </div>
     </footer>
   </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script type="module">
+<script type="module">
     import * as THREE from 'https://unpkg.com/three@0.160.0/build/three.module.js';
 
     // Background: a friendly yellow duck. Because why not.
@@ -1436,9 +1069,247 @@
   </script>
 
   <script>
-    // UI behavior (small, purposeful)
+    // ==========================
+    // i18n + UI
+    // ==========================
     const $ = (s, ctx=document) => ctx.querySelector(s);
     const $$ = (s, ctx=document) => Array.from(ctx.querySelectorAll(s));
+
+    const i18n = {
+      en: {
+        'nav.about': 'About',
+        'nav.work': 'Work',
+        'nav.capabilities': 'Capabilities',
+        'nav.contact': 'Contact',
+        'nav.noteA': 'practice build',
+        'nav.noteB': 'not a real portfolio',
+        'hero.kicker': 'Fullstack developer',
+        'hero.kicker2': 'practice project',
+        'hero.role': 'I build web products from interface to database.',
+        'hero.aside': '(The bugs are mostly on purpose. Mostly.)',
+        'hero.cta1': 'See selected work',
+        'hero.cta2': 'Start a conversation',
+        'hero.scroll': 'scroll',
+        'banner.tag': 'practice project',
+        'banner.text': 'This website was made for practice and learning. It does not represent the real abilities, work history, or services of the site owner.',
+        'note.title': 'desk note',
+        'note.live': 'online',
+        'note.mood': 'current mood',
+        'note.moodVal': 'building something',
+        'note.bugs': 'bugs introduced',
+        'note.fixes': 'bugs resolved',
+        'note.printer': 'printer fixes',
+        'note.printerVal': 'no.',
+        'note.foot': 'The counter is a joke.',
+        'note.footBtn': 'The anxiety is real.',
+        'about.label': 'about',
+        'about.title': 'A developer who cares about <em>how it feels.</em>',
+        'about.pull': 'I like software that is useful, calm to use, and a little bit memorable.',
+        'about.p1': "I'm <strong>xsornz</strong>, a fullstack developer. I work across the messy middle where interfaces meet APIs, and APIs meet reality. My favorite projects are the ones where the details matter: the flow, the speed, the small copy, the thing that makes someone smile instead of sigh.",
+        'about.p2': 'I can build the pretty part, the logical part, and the "why is this broken in production" part. I also have a healthy relationship with <code>console.log</code>, which is a lie, but a productive one.',
+        'about.fact1': 'fullstack by habit',
+        'about.fact2': 'frontend by taste',
+        'about.fact3': 'backend by necessity',
+        'about.fact4': 'powered by noodles',
+        'card.label': 'working notes',
+        'card.nameK': 'name',
+        'card.roleK': 'role',
+        'card.roleV': 'Fullstack developer',
+        'card.likesK': 'likes',
+        'card.likesV': 'clean UI, honest APIs, dumb jokes',
+        'card.dislikesK': 'dislikes',
+        'card.dislikesV': '"works on my machine"',
+        'card.superK': 'superpower',
+        'card.superV': 'making chaos look intentional',
+        'card.statusK': 'status',
+        'card.statusV': 'probably building something',
+        'card.aside': 'Design philosophy: <em>make it work, make it clear, then make it charming.</em>',
+        'work.label': 'selected work',
+        'work.title': 'A few things built <em>instead of sleeping.</em>',
+        'work.intro': 'Sample projects for this practice site (not real client work). They exist to show layout, tone, and structure.',
+        'work.p1.type': 'e-commerce web app',
+        'work.p1.desc': 'A store flow that makes buying feel easy and returning feel emotionally complicated. Product browsing, cart, checkout, auth, the usual commerce drama.',
+        'work.p2.type': 'real-time chat',
+        'work.p2.desc': 'A chat app for people with a lot to say. Real-time messages, rooms, presence, and just enough restraint to not become a group-chat disaster.',
+        'work.p3.type': 'analytics dashboard',
+        'work.p3.desc': "Turns boring numbers into charts people actually want to look at. Filters, summaries, and data views that don't feel like homework.",
+        'work.foot': 'These are demo/project ideas for practice only. <a href="#contact">Say hi</a> if you want to talk about building something real.',
+        'cap.label': 'capabilities',
+        'cap.title': 'Enough tools to be dangerous. <em>Responsibly.</em>',
+        'cap.intro': 'A sample skill list for this practice page. It shows how the section could look, not a verified resume.',
+        'cap.c1.name': 'Interface',
+        'cap.c1.desc': "The part people touch. It should be clear, fast, and not annoying.",
+        'cap.c1.li5': 'Three.js (when the vibe demands it)',
+        'cap.c2.name': 'Systems',
+        'cap.c2.desc': "The part people don't see, but definitely feel when it breaks.",
+        'cap.c3.name': 'Workflow',
+        'cap.c3.desc': 'The glue, the habits, and the things that keep projects alive.',
+        'stat.1': 'runs on coffee and stubbornness',
+        'stat.2': 'peak "one more fix" hour',
+        'stat.3': 'tabs open, emotionally',
+        'stat.4': 'printers fixed (boundaries)',
+        'contact.label': 'contact',
+        'contact.title': "Got an idea? <em>Let's make it real.</em>",
+        'contact.lead': 'This is a practice page, but the contact section is here to show how a real one would look.',
+        'contact.joke': "(I'll bring the code. You bring the problem.)",
+        'contact.copyLabel': 'quick copy',
+        'contact.copyBtn': 'Copy email address',
+        'contact.copyNote': 'No contact form because we both know it would end up in a void. A good old email works beautifully.',
+        'footer.made': 'made with care and a suspicious amount of caffeine.',
+        'footer.disclaimer': '<strong>Disclaimer:</strong> This website is a practice/learning project only. It does not represent the real skills, experience, or professional abilities of the site owner.',
+        'footer.joke': 'do not click',
+        'menu.open': 'menu',
+        'menu.close': 'close',
+        'toast.copied': 'Copied. Say hi.',
+        'toast.joke': 'Known issue: bug count increases when observed.',
+        'toast.f1': 'You clicked. Naturally.',
+        'toast.f2': 'Nothing happened. Which is a kind of bug.',
+        'toast.f3': 'Okay, fine: you found the secret good-luck pixel.',
+        'toast.f4': 'Still here? You would make a great QA.',
+        'footer.jokeDone': 'you clicked it',
+        'typed': [
+          'currently turning coffee into deployable mistakes.',
+          'frontend, backend, and the weird bits in between.',
+          'making things that work. then making them nice.',
+          'available for projects that deserve good craft.'
+        ],
+        'moods': ['building something', 'thinking in components', 'debugging politely', 'in a good flow', 'pretending this was easy']
+      },
+      th: {
+        'nav.about': '?????????',
+        'nav.work': '?????',
+        'nav.capabilities': '??????????',
+        'nav.contact': '??????',
+        'nav.noteA': '?????????',
+        'nav.noteB': '???????????????',
+        'hero.kicker': '???????? Fullstack',
+        'hero.kicker2': '?????????????',
+        'hero.role': '?????????????????????????????????????',
+        'hero.aside': '(??????????????????... ????????????)',
+        'hero.cta1': '???????????????',
+        'hero.cta2': '???????????',
+        'hero.scroll': '??????',
+        'banner.tag': '?????????????',
+        'banner.text': '???????????????????????????????????????????????????? ?????????????????????????? ???????????????? ????????????????????????????',
+        'note.title': '??????????',
+        'note.live': '???????',
+        'note.mood': '????????????',
+        'note.moodVal': '??????????????????????',
+        'note.bugs': '????????????',
+        'note.fixes': '??????????????',
+        'note.printer': '??????????????',
+        'note.printerVal': '???????',
+        'note.foot': '??????????????????',
+        'note.footBtn': '????????????????',
+        'about.label': '?????????',
+        'about.title': '??????????????????? <em>??? ???????? ?????</em>',
+        'about.pull': '???????????????????????????? ???????????????? ??????????????????',
+        'about.p1': '?????? <strong>xsornz</strong> ???????????? fullstack ????????????????????????? API ??? API ??????????? ?????????????????????????????????? ????? flow ???????? ?????????? ?????????????????????????????????????',
+        'about.p2': '??????????????????? ???????????????? ????????????? "???????????????????????" ???????????????????????????? <code>console.log</code> ?????????? ?????????????????',
+        'about.fact1': 'fullstack ????????',
+        'about.fact2': 'frontend ?????????',
+        'about.fact3': 'backend ?????????????',
+        'about.fact4': '??????????????????',
+        'card.label': '?????????',
+        'card.nameK': '????',
+        'card.roleK': '?????',
+        'card.roleV': '???????? Fullstack',
+        'card.likesK': '???',
+        'card.likesV': 'UI ?????, API ??????????, ???????',
+        'card.dislikesK': '??????',
+        'card.dislikesV': '"????????????????????"',
+        'card.superK': '?????????',
+        'card.superV': '????????????????????????',
+        'card.statusK': '?????',
+        'card.statusV': '???????????????????????',
+        'card.aside': '???????????????: <em>??????????? ???????? ???????????????????</em>',
+        'work.label': '?????????????',
+        'work.title': '???????? <em>?????????</em>',
+        'work.intro': '?????????????????????????????????? (???????????????????) ??????????????????? ??? ????????????',
+        'work.p1.type': '??????????????????',
+        'work.p1.desc': '?????????????????????????????? ????????????????????????????? ????????????? ?????? ???????? ?????????? ?????????????????????',
+        'work.p2.type': '???????????????',
+        'work.p2.desc': '?????????????????????????????????? ??????????????? ?????? ?????????????? ????????????????????????????????????????????',
+        'work.p3.type': '???????????????????????',
+        'work.p3.desc': '?????????????????????????????????????????? ?????????? ???? ??????????????????????????????????????????',
+        'work.foot': '???????????????????/?????????????????????? <a href="#contact">?????</a> ????????????????????????????',
+        'cap.label': '??????????',
+        'cap.title': '???????????????????????? <em>????????????</em>',
+        'cap.intro': '???????????????????????????????????????? ???????????????? section ?????????????????????????????',
+        'cap.c1.name': '????????',
+        'cap.c1.desc': '????????????????????? ?????? ???? ???????????',
+        'cap.c1.li5': 'Three.js (??????????????????????)',
+        'cap.c2.name': '????????????',
+        'cap.c2.desc': '???????????????? ?????????????????????????',
+        'cap.c3.name': '???????????',
+        'cap.c3.desc': '??? ?????????? ??????????????????????????????????????',
+        'stat.1': '?????????????????????????????',
+        'stat.2': '???????? "??????????????" ??????',
+        'stat.3': '?????????????????? (????)',
+        'stat.4': '???????????????????? (????????)',
+        'contact.label': '??????',
+        'contact.title': '????????? <em>???????????????</em>',
+        'contact.lead': '???????????????????? ?????????????????????????????????????? ??????????????????',
+        'contact.joke': '(????????????? ???????????)',
+        'contact.copyLabel': '????????',
+        'contact.copyBtn': '???????????',
+        'contact.copyNote': '????????????????? ??????????????????????????????????? ????????????????????',
+        'footer.made': '???????? ??????????????????????????',
+        'footer.disclaimer': '<strong>????????:</strong> ????????????????????????????/???????????????????????? ????????????????? ?????????? ???????????????????????????????????????????????',
+        'footer.joke': '??????',
+        'menu.open': '????',
+        'menu.close': '???',
+        'toast.copied': '?????????? ???????????',
+        'toast.joke': '????????????????: ??????????????????????????????????',
+        'toast.f1': '?????????????',
+        'toast.f2': '????????????????? ?????????????????????????',
+        'toast.f3': '???? ??????? ????????????????????',
+        'toast.f4': '??????????? ?? QA ?????????',
+        'footer.jokeDone': '??????????',
+        'typed': [
+          '?????????????????????????????? deploy ???????',
+          '???????????? ???????? ???????????? ???????',
+          '??????????????? ???????????????????',
+          '??????????????????? ??????????????????????????????????'
+        ],
+        'moods': ['??????????????????????', '???????????? component', '????????????????????', '????????', '???????????????????????']
+      }
+    };
+
+    let currentLang = localStorage.getItem('lang') || 'en';
+    const langBtn = $('#langBtn');
+    const noteCard = $('#noteCard');
+    const menuBtn = $('#menuBtn');
+    const navLinks = $('#navLinks');
+
+    function t(key) {
+      return (i18n[currentLang] && i18n[currentLang][key]) || i18n.en[key] || key;
+    }
+
+    function applyLang(lang) {
+      currentLang = lang;
+      localStorage.setItem('lang', lang);
+      document.documentElement.lang = lang === 'th' ? 'th' : 'en';
+      langBtn.textContent = lang === 'th' ? 'EN' : 'TH';
+      langBtn.setAttribute('aria-label', lang === 'th' ? 'Switch to English' : 'Switch to Thai');
+
+      $$('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        const val = t(key);
+        if (typeof val === 'string') el.innerHTML = val;
+      });
+
+      if (noteCard) noteCard.setAttribute('data-label', t('card.label'));
+      // update menu button label if closed
+      if (navLinks && menuBtn && !navLinks.classList.contains('open')) menuBtn.textContent = t('menu.open');
+
+      // reset typing
+      resetTyping();
+    }
+
+    langBtn.addEventListener('click', () => {
+      applyLang(currentLang === 'en' ? 'th' : 'en');
+    });
 
     // Header
     const header = $('#header');
@@ -1447,64 +1318,61 @@
     onScroll();
 
     // Mobile menu
-    const menuBtn = $('#menuBtn');
-    const navLinks = $('#navLinks');
     menuBtn.addEventListener('click', () => {
       const open = navLinks.classList.toggle('open');
       menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
-      menuBtn.textContent = open ? 'close' : 'menu';
+      menuBtn.textContent = open ? t('menu.close') : t('menu.open');
     });
     $$('#navLinks a').forEach(a => a.addEventListener('click', () => {
       navLinks.classList.remove('open');
       menuBtn.setAttribute('aria-expanded', 'false');
-      menuBtn.textContent = 'menu';
+      menuBtn.textContent = t('menu.open');
     }));
 
-    // Typing line (one small playful touch)
-    const phrases = [
-      'currently turning coffee into deployable mistakes.',
-      'frontend, backend, and the weird bits in between.',
-      'making things that work. then making them nice.',
-      'available for projects that deserve good craft.'
-    ];
+    // Typing
     const typedEl = $('#typed');
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let pi = 0, ci = 0, deleting = false;
-    function typeLoop() {
+    let pi = 0, ci = 0, deleting = false, typeTimer = null;
+    function resetTyping() {
+      clearTimeout(typeTimer);
+      pi = 0; ci = 0; deleting = false;
+      const phrases = t('typed');
       if (reduceMotion) { typedEl.textContent = phrases[0]; return; }
-      const phrase = phrases[pi];
+      typeLoop();
+    }
+    function typeLoop() {
+      const phrases = t('typed');
+      if (!phrases || !phrases.length) return;
+      const phrase = phrases[pi % phrases.length];
       if (!deleting) {
         typedEl.textContent = phrase.slice(0, ci + 1);
         ci++;
-        if (ci === phrase.length) { deleting = true; setTimeout(typeLoop, 1800); return; }
-        setTimeout(typeLoop, 36 + Math.random() * 28);
+        if (ci === phrase.length) { deleting = true; typeTimer = setTimeout(typeLoop, 1800); return; }
+        typeTimer = setTimeout(typeLoop, 36 + Math.random() * 28);
       } else {
         typedEl.textContent = phrase.slice(0, ci - 1);
         ci--;
-        if (ci === 0) { deleting = false; pi = (pi + 1) % phrases.length; setTimeout(typeLoop, 260); return; }
-        setTimeout(typeLoop, 16);
+        if (ci === 0) { deleting = false; pi = (pi + 1) % phrases.length; typeTimer = setTimeout(typeLoop, 260); return; }
+        typeTimer = setTimeout(typeLoop, 16);
       }
     }
-    typeLoop();
 
-    // Desk note counters (playful but calm)
-    const moods = ['building something', 'thinking in components', 'debugging politely', 'in a good flow', 'pretending this was easy'];
+    // Desk note counters
     const moodText = $('#moodText');
     const bugCount = $('#bugCount');
     const fixCount = $('#fixCount');
     let bugs = 0;
     function tickBugs() {
-      if (reduceMotion) { bugCount.textContent = '3'; fixCount.textContent = '2'; return; }
+      if (reduceMotion) { bugCount.textContent = '3'; fixCount.textContent = '2'; moodText.textContent = t('moods')[0]; return; }
       bugs += Math.floor(Math.random() * 2) + 1;
       const fixes = Math.max(0, bugs - (Math.floor(Math.random() * 2) + 1));
       bugCount.textContent = bugs;
       fixCount.textContent = fixes;
+      const moods = t('moods');
       moodText.textContent = moods[Math.floor(Math.random() * moods.length)];
     }
-    tickBugs();
-    setInterval(tickBugs, 2600);
 
-    // Reveal (gentle, single behavior)
+    // Reveal
     const revealEls = $$('.reveal');
     if (reduceMotion) {
       revealEls.forEach(el => el.classList.add('visible'));
@@ -1551,7 +1419,7 @@
         ta.value = email; document.body.appendChild(ta); ta.select();
         document.execCommand('copy'); ta.remove();
       }
-      copyStatus.textContent = 'Copied. Say hi.';
+      copyStatus.textContent = t('toast.copied');
       setTimeout(() => { copyStatus.textContent = ''; }, 2000);
     });
 
@@ -1567,24 +1435,24 @@
 
     // Playful moments
     $('#jokeBtn').addEventListener('click', () => {
-      showToast('Known issue: bug count increases when observed.');
+      showToast(t('toast.joke'));
     });
     const footerJoke = $('#footerJoke');
     let clicks = 0;
     footerJoke.addEventListener('click', () => {
       clicks++;
-      const msgs = [
-        'You clicked. Naturally.',
-        'Nothing happened. Which is a kind of bug.',
-        'Okay, fine: you found the secret good-luck pixel.',
-        'Still here? You would make a great QA.'
-      ];
+      const msgs = [t('toast.f1'), t('toast.f2'), t('toast.f3'), t('toast.f4')];
       showToast(msgs[Math.min(clicks - 1, msgs.length - 1)]);
-      if (clicks >= 4) footerJoke.textContent = 'you clicked it';
+      if (clicks >= 4) footerJoke.textContent = t('footer.jokeDone');
     });
 
     // Year
     $('#year').textContent = new Date().getFullYear();
+
+    // Init
+    applyLang(currentLang);
+    tickBugs();
+    setInterval(tickBugs, 2600);
   </script>
 </body>
 </html>
