@@ -1,0 +1,1635 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>xsornz — Fullstack Dev (allegedly)</title>
+  <meta name="description" content="Portfolio of xsornz, a fullstack developer who turns caffeine into questionable but working code." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #111110;
+      --bg2: #191917;
+      --ink: #f2efe9;
+      --muted: #a8a7a1;
+      --pink: #d8c7a8;   /* warm sand accent */
+      --cyan: #b7c4bc;   /* muted sage */
+      --lime: #ddd6c8;   /* stone */
+      --violet: #9a958f; /* warm gray */
+      --card: rgba(255,255,255,0.045);
+      --stroke: rgba(255,255,255,0.12);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      overflow-x: hidden;
+      cursor: none;
+    }
+    a { color: inherit; text-decoration: none; }
+    /* Custom cursor */
+    .cursor {
+      width: 18px; height: 18px;
+      border: 2px solid var(--cyan);
+      border-radius: 50%;
+      position: fixed; top: 0; left: 0;
+      pointer-events: none; z-index: 9999;
+      transform: translate(-50%, -50%);
+      transition: width .2s, height .2s, background .2s, border-color .2s;
+      mix-blend-mode: difference;
+    }
+    .cursor.grow {
+      width: 46px; height: 46px;
+      background: rgba(174,184,177,0.15);
+      border-color: var(--pink);
+    }
+    .cursor-dot {
+      width: 5px; height: 5px;
+      background: var(--pink);
+      border-radius: 50%;
+      position: fixed; top: 0; left: 0;
+      pointer-events: none; z-index: 10000;
+      transform: translate(-50%, -50%);
+    }
+    @media (pointer: coarse) {
+      body { cursor: auto; }
+      .cursor, .cursor-dot { display: none; }
+    }
+
+    /* Three.js canvas */
+    #bg-canvas {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      z-index: 0;
+      display: block;
+    }
+
+    /* Layout */
+    .page { position: relative; z-index: 2; }
+    .container {
+      width: min(1120px, calc(100% - 48px));
+      margin: 0 auto;
+    }
+
+    /* Nav */
+    header {
+      position: fixed;
+      top: 0; left: 0; width: 100%;
+      z-index: 50;
+      padding: 18px 0;
+      transition: background .3s, backdrop-filter .3s, padding .3s;
+    }
+    header.scrolled {
+      background: rgba(10,10,18,0.55);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      padding: 14px 0;
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .logo {
+      font-weight: 700;
+      font-size: 1.4rem;
+      letter-spacing: -0.02em;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .logo-badge {
+      display: inline-block;
+      width: 10px; height: 10px;
+      background: var(--lime);
+      border-radius: 50%;
+      box-shadow: 0 0 14px var(--lime);
+      animation: pulse 1.6s infinite;
+    }
+    @keyframes pulse {
+      0%,100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.7); opacity: 0.4; }
+    }
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      list-style: none;
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+    .nav-links a {
+      position: relative;
+      transition: color .25s;
+      padding: 4px 0;
+    }
+    .nav-links a:hover { color: var(--ink); }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      left: 0; bottom: -4px;
+      width: 100%; height: 2px;
+      background: linear-gradient(90deg, var(--pink), var(--cyan));
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform .25s;
+    }
+    .nav-links a:hover::after { transform: scaleX(1); }
+    .nav-cta {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.85rem;
+      padding: 10px 18px;
+      border: 1px solid var(--stroke);
+      border-radius: 999px;
+      background: rgba(255,255,255,0.04);
+      transition: all .25s;
+      white-space: nowrap;
+    }
+    .nav-cta:hover {
+      background: var(--ink);
+      color: #0a0a12;
+      transform: translateY(-2px);
+    }
+    .menu-btn {
+      display: none;
+      background: none;
+      border: 1px solid var(--stroke);
+      color: var(--ink);
+      width: 44px; height: 44px;
+      border-radius: 10px;
+      font-size: 1.2rem;
+      cursor: pointer;
+    }
+
+    /* Hero */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding-top: 120px;
+      padding-bottom: 60px;
+      position: relative;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+      gap: 32px;
+      align-items: end;
+    }
+    .eyebrow {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.9rem;
+      color: var(--cyan);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .eyebrow::before {
+      content: '';
+      width: 32px; height: 1px;
+      background: var(--cyan);
+    }
+    .hero h1 {
+      font-size: clamp(3.4rem, 9vw, 7.8rem);
+      line-height: 0.92;
+      letter-spacing: -0.04em;
+      margin-bottom: 28px;
+      font-weight: 700;
+    }
+    .glitch {
+      position: relative;
+      display: inline-block;
+      color: var(--ink);
+      text-shadow: 0 0 40px rgba(143,138,132,0.25);
+    }
+    .glitch .accent {
+      background: linear-gradient(120deg, #efe7d8, #cfc6b8, #aeb8b1);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      background-size: 180% 180%;
+      animation: gradientShift 10s ease infinite;
+    }
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    .hero .lead {
+      font-size: clamp(1.05rem, 2.2vw, 1.35rem);
+      color: #d8d8ea;
+      max-width: 640px;
+      line-height: 1.75;
+      margin-bottom: 14px;
+    }
+    .hero .lead .wink {
+      color: var(--pink);
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.95em;
+    }
+    .hero .sub {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 36px;
+      min-height: 1.5em;
+    }
+    .typing-caret {
+      display: inline-block;
+      width: 10px;
+      height: 1.1em;
+      background: var(--lime);
+      vertical-align: text-bottom;
+      margin-left: 4px;
+      animation: blink 0.9s steps(1) infinite;
+    }
+    @keyframes blink { 50% { opacity: 0; } }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      align-items: center;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 16px 28px;
+      border-radius: 14px;
+      font-weight: 700;
+      font-size: 0.98rem;
+      border: 1px solid transparent;
+      transition: transform .25s, box-shadow .25s, background .25s, color .25s;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .btn-primary {
+      background: #e7e1d6;
+      color: #141412;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.22);
+    }
+    .btn-primary:hover {
+      transform: translateY(-3px) rotate(-1deg);
+      box-shadow: 0 16px 40px rgba(0,0,0,0.28);
+      background: #f2ede4;
+    }
+    .btn-ghost {
+      background: rgba(255,255,255,0.04);
+      border-color: var(--stroke);
+      color: var(--ink);
+    }
+    .btn-ghost:hover {
+      transform: translateY(-3px) rotate(1deg);
+      border-color: var(--cyan);
+      color: var(--cyan);
+    }
+
+    .hero-side {
+      justify-self: end;
+      text-align: right;
+      padding-bottom: 20px;
+    }
+    .status-card {
+      display: inline-block;
+      text-align: left;
+      background: rgba(18,18,31,0.7);
+      border: 1px solid var(--stroke);
+      border-radius: 20px;
+      padding: 24px 28px;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      max-width: 340px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.35);
+      transform: rotate(2deg);
+      transition: transform .3s;
+    }
+    .status-card:hover { transform: rotate(0deg) scale(1.02); }
+    .status-card .label {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      margin-bottom: 14px;
+    }
+    .status-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 8px 0;
+      font-size: 0.9rem;
+      border-bottom: 1px dashed rgba(255,255,255,0.08);
+    }
+    .status-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .status-row .k { color: var(--muted); }
+    .status-row .v { color: var(--ink); font-weight: 500; }
+    .status-row .v.green { color: var(--lime); }
+    .status-row .v.pink { color: var(--pink); }
+
+    .scroll-hint {
+      position: absolute;
+      left: 24px;
+      bottom: 28px;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--muted);
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .scroll-hint .line {
+      width: 1px; height: 50px;
+      background: linear-gradient(to bottom, var(--pink), transparent);
+      animation: scrollLine 1.8s ease-in-out infinite;
+    }
+    @keyframes scrollLine {
+      0% { transform: scaleY(0); transform-origin: top; opacity: 0; }
+      40% { opacity: 1; }
+      100% { transform: scaleY(1); transform-origin: top; opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-dot" id="cursorDot"></div>
+  <canvas id="bg-canvas"></canvas>
+
+  <div class="page">
+    <header id="header">
+      <div class="container nav">
+        <a class="logo hoverable" href="#top">
+          <span class="logo-badge"></span>
+          xsornz<span style="color:var(--pink)">.</span>
+        </a>
+        <button class="menu-btn" id="menuBtn" aria-label="Toggle menu" aria-expanded="false">☰</button>
+        <ul class="nav-links" id="navLinks">
+          <li><a class="hoverable" href="#about">about</a></li>
+          <li><a class="hoverable" href="#skills">skills</a></li>
+          <li><a class="hoverable" href="#projects">projects</a></li>
+          <li><a class="hoverable" href="#contact">contact</a></li>
+        </ul>
+        <a class="nav-cta hoverable" href="#contact">hire me (pls)</a>
+      </div>
+    </header>
+
+    <main id="top">
+      <!-- HERO -->
+      <section class="hero">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow">fullstack developer / professional googler</p>
+            <h1 class="glitch">
+              <span class="accent">xsornz</span><br/>
+              <span style="font-size:0.52em; color:#d6d6ea; letter-spacing:-0.02em;">builds stuff.</span>
+            </h1>
+            <p class="lead">
+              I turn ☕ caffeine into fullstack products that actually work.
+              <span class="wink">(most of the time.)</span>
+            </p>
+            <p class="sub"><span id="typed"></span><span class="typing-caret"></span></p>
+            <div class="hero-actions">
+              <a class="btn btn-primary hoverable" href="#projects">See my work ↓</a>
+              <a class="btn btn-ghost hoverable" href="#about">Who is this guy?</a>
+            </div>
+          </div>
+          <div class="hero-side">
+            <div class="status-card">
+              <p class="label">// live status</p>
+              <div class="status-row">
+                <span class="k">mood</span>
+                <span class="v" id="moodText">shipping 🚀</span>
+              </div>
+              <div class="status-row">
+                <span class="k">bugs created</span>
+                <span class="v pink" id="bugCount">0</span>
+              </div>
+              <div class="status-row">
+                <span class="k">bugs fixed</span>
+                <span class="v green" id="fixCount">0</span>
+              </div>
+              <div class="status-row">
+                <span class="k">available for work</span>
+                <span class="v green">yes, feed me</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="scroll-hint" aria-hidden="true">
+          <span class="line"></span>
+          <span>scroll</span>
+        </div>
+      </section>
+      <!-- MARQUEE -->
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee-track" id="marqueeTrack">
+          <span>FULLSTACK WIZARD</span>
+          <span class="star">✦</span>
+          <span>PIXEL PUSHER</span>
+          <span class="star">✦</span>
+          <span>BUG WHISPERER</span>
+          <span class="star">✦</span>
+          <span>API SOMMELIER</span>
+          <span class="star">✦</span>
+          <span>CONSOLE.LOG ENTHUSIAST</span>
+          <span class="star">✦</span>
+          <span>FULLSTACK WIZARD</span>
+          <span class="star">✦</span>
+          <span>PIXEL PUSHER</span>
+          <span class="star">✦</span>
+          <span>BUG WHISPERER</span>
+          <span class="star">✦</span>
+          <span>API SOMMELIER</span>
+          <span class="star">✦</span>
+          <span>CONSOLE.LOG ENTHUSIAST</span>
+          <span class="star">✦</span>
+        </div>
+      </div>
+      <!-- ABOUT -->
+      <section class="section" id="about">
+        <div class="container">
+          <div class="section-head reveal">
+            <p class="section-tag">01 / about</p>
+            <h2 class="section-title">A human. <span class="stroke">Probably.</span></h2>
+          </div>
+          <div class="about-grid">
+            <div class="about-text reveal">
+              <p class="big">
+                Hey, I'm <span class="hl">xsornz</span> — a fullstack dev who likes building
+                things that look good, feel smooth, and don't catch fire in production.
+              </p>
+              <p>
+                I live somewhere between a pretty UI and a slightly-scary backend.
+                Frontend, backend, databases, deployments — I poke all of it with a stick
+                until it behaves. My design philosophy is simple: make it useful, make it fast,
+                and give it a tiny bit of personality so people remember it.
+              </p>
+              <p>
+                When I'm not coding, I'm probably refactoring something that was already working,
+                naming variables <code>final_final_v2_REAL.js</code>, or explaining to a rubber duck
+                why my code should work.
+              </p>
+              <div class="about-pills">
+                <span class="pill">📍 Planet Earth (mostly)</span>
+                <span class="pill">🧠 Fullstack brain</span>
+                <span class="pill">🎮 Gamer energy</span>
+                <span class="pill">🍜 Powered by noodles</span>
+              </div>
+            </div>
+            <div class="about-card reveal">
+              <div class="terminal">
+                <div class="terminal-bar">
+                  <span class="dot red"></span>
+                  <span class="dot yellow"></span>
+                  <span class="dot green"></span>
+                  <span class="terminal-title">xsornz@dev:~</span>
+                </div>
+                <div class="terminal-body">
+                  <p><span class="prompt">$</span> cat about.json</p>
+                  <pre class="json">{
+  <span class="jk">"name"</span>: <span class="js">"xsornz"</span>,
+  <span class="jk">"role"</span>: <span class="js">"Fullstack Developer"</span>,
+  <span class="jk">"loves"</span>: [<span class="js">"clean UI"</span>, <span class="js">"clever APIs"</span>, <span class="js">"dumb jokes"</span>],
+  <span class="jk">"hates"</span>: [<span class="js">"CSS centering"</span>, <span class="js">"it works on my machine"</span>],
+  <span class="jk">"superpower"</span>: <span class="js">"turning chaos into features"</span>,
+  <span class="jk">"currently"</span>: <span class="js">"building cool stuff"</span>
+}</pre>
+                  <p><span class="prompt">$</span> <span class="caret-block"></span></p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- SKILLS -->
+      <section class="section section-alt" id="skills">
+        <div class="container">
+          <div class="section-head reveal">
+            <p class="section-tag">02 / skills</p>
+            <h2 class="section-title">My toolbox. <span class="stroke">No, I won't fix your printer.</span></h2>
+            <p class="section-lead">A dangerously random mix of things I've used to make computers do my bidding.</p>
+          </div>
+          <div class="skills-grid">
+            <div class="skill-group reveal">
+              <div class="skill-group-head">
+                <span class="skill-icon">🎨</span>
+                <h3>Frontend</h3>
+              </div>
+              <p class="skill-note">Making pixels behave (against their will).</p>
+              <div class="tags">
+                <span class="tag hoverable">HTML/CSS</span>
+                <span class="tag hoverable">JavaScript</span>
+                <span class="tag hoverable">TypeScript</span>
+                <span class="tag hoverable">React</span>
+                <span class="tag hoverable">Next.js</span>
+                <span class="tag hoverable">Tailwind</span>
+                <span class="tag hoverable">Three.js</span>
+              </div>
+            </div>
+            <div class="skill-group reveal">
+              <div class="skill-group-head">
+                <span class="skill-icon">🧪</span>
+                <h3>Backend</h3>
+              </div>
+              <p class="skill-note">Where the real magic (and bugs) happen.</p>
+              <div class="tags">
+                <span class="tag hoverable">Node.js</span>
+                <span class="tag hoverable">Express</span>
+                <span class="tag hoverable">REST APIs</span>
+                <span class="tag hoverable">PostgreSQL</span>
+                <span class="tag hoverable">MongoDB</span>
+                <span class="tag hoverable">Auth</span>
+                <span class="tag hoverable">WebSockets</span>
+              </div>
+            </div>
+            <div class="skill-group reveal">
+              <div class="skill-group-head">
+                <span class="skill-icon">🛠️</span>
+                <h3>Tools &amp; Chaos</h3>
+              </div>
+              <p class="skill-note">The stuff that keeps the ship floating.</p>
+              <div class="tags">
+                <span class="tag hoverable">Git</span>
+                <span class="tag hoverable">Docker</span>
+                <span class="tag hoverable">Linux</span>
+                <span class="tag hoverable">CI/CD</span>
+                <span class="tag hoverable">Figma</span>
+                <span class="tag hoverable">Vercel</span>
+                <span class="tag hoverable">Coffee</span>
+              </div>
+            </div>
+          </div>
+          <p class="skills-foot reveal">* skill levels are measured in "how many Stack Overflow tabs I need open"</p>
+        </div>
+      </section>
+      <!-- PROJECTS -->
+      <section class="section" id="projects">
+        <div class="container">
+          <div class="section-head reveal">
+            <p class="section-tag">03 / projects</p>
+            <h2 class="section-title">Things I built <span class="stroke">instead of sleeping.</span></h2>
+            <p class="section-lead">A few projects with personality. (Real or "real in my heart" — both count.)</p>
+          </div>
+          <div class="projects-grid">
+            <article class="project-card reveal hoverable">
+              <div class="project-top">
+                <span class="project-num">001</span>
+                <span class="project-arrow">↗</span>
+              </div>
+              <div class="project-emoji">🛒</div>
+              <h3>ShopTillYouDrop</h3>
+              <p>An e-commerce app so smooth your wallet cries. Cart, checkout, auth, the whole drama.</p>
+              <div class="project-tags">
+                <span>React</span><span>Node.js</span><span>MongoDB</span>
+              </div>
+            </article>
+            <article class="project-card reveal hoverable">
+              <div class="project-top">
+                <span class="project-num">002</span>
+                <span class="project-arrow">↗</span>
+              </div>
+              <div class="project-emoji">💬</div>
+              <h3>YapApp</h3>
+              <p>Real-time chat for people who have too much to say. WebSockets doing the heavy lifting.</p>
+              <div class="project-tags">
+                <span>Next.js</span><span>WebSocket</span><span>Postgres</span>
+              </div>
+            </article>
+            <article class="project-card reveal hoverable">
+              <div class="project-top">
+                <span class="project-num">003</span>
+                <span class="project-arrow">↗</span>
+              </div>
+              <div class="project-emoji">📊</div>
+              <h3>DashBored</h3>
+              <p>A dashboard that makes boring numbers look sexy. Charts, filters, and zero yawns.</p>
+              <div class="project-tags">
+                <span>TypeScript</span><span>REST API</span><span>Charts</span>
+              </div>
+            </article>
+          </div>
+          <div class="projects-note reveal">
+            <p>Want the real repos? <a class="inline-link hoverable" href="#contact">Poke me below</a> and I'll pretend to be professional.</p>
+          </div>
+        </div>
+      </section>
+      <!-- FUN / STATS -->
+      <section class="section section-alt">
+        <div class="container">
+          <div class="fun-banner reveal">
+            <div class="fun-item">
+              <span class="fun-num" data-target="99">0</span><span class="fun-suffix">%</span>
+              <p>powered by vibes</p>
+            </div>
+            <div class="fun-item">
+              <span class="fun-num" data-target="404">0</span><span class="fun-suffix"></span>
+              <p>sleep schedule not found</p>
+            </div>
+            <div class="fun-item">
+              <span class="fun-num" data-target="1">0</span><span class="fun-suffix">M+</span>
+              <p>console.logs shipped</p>
+            </div>
+            <div class="fun-item">
+              <span class="fun-num" data-target="0">0</span><span class="fun-suffix"></span>
+              <p>printers fixed</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CONTACT -->
+      <section class="section" id="contact">
+        <div class="container contact-wrap">
+          <div class="section-head reveal">
+            <p class="section-tag">04 / contact</p>
+            <h2 class="section-title">Let's build something <span class="stroke">unreasonably cool.</span></h2>
+            <p class="section-lead">Got a project, an idea, or a bug you want to blame on someone? I'm your guy.</p>
+          </div>
+          <div class="contact-card reveal">
+            <div class="contact-left">
+              <p class="contact-big">Slide into my inbox <span class="hand">👇</span></p>
+              <p class="contact-sub">I reply faster than I fix merge conflicts. (That's a promise. Mostly.)</p>
+              <div class="contact-links">
+                <a class="contact-link hoverable" id="emailLink" href="mailto:hello@xsornz.dev">
+                  <span class="contact-link-icon">✉</span>
+                  <span class="contact-link-text">
+                    <span class="cl-label">email</span>
+                    <span class="cl-value" id="emailText">hello@xsornz.dev</span>
+                  </span>
+                  <span class="cl-arrow">→</span>
+                </a>
+                <a class="contact-link hoverable" href="https://github.com/xsornz" target="_blank" rel="noopener noreferrer">
+                  <span class="contact-link-icon">⌘</span>
+                  <span class="contact-link-text">
+                    <span class="cl-label">github</span>
+                    <span class="cl-value">github.com/xsornz</span>
+                  </span>
+                  <span class="cl-arrow">→</span>
+                </a>
+              </div>
+            </div>
+            <div class="contact-right">
+              <button class="big-copy-btn hoverable" id="copyEmailBtn" type="button">
+                <span class="big-copy-label">Click to copy email</span>
+                <span class="big-copy-value">hello@xsornz.dev</span>
+                <span class="big-copy-hint" id="copyHint">no carrier pigeons required</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer-inner">
+        <p class="footer-left">© <span id="year"></span> xsornz. Hand-crafted with chaos &amp; caffeine.</p>
+        <p class="footer-right">no pixels were harmed <span class="tiny">(ok maybe a few)</span></p>
+      </div>
+    </footer>
+  </div>
+  <style>
+    /* Marquee */
+    .marquee {
+      border-top: 1px solid var(--stroke);
+      border-bottom: 1px solid var(--stroke);
+      background: rgba(255,255,255,0.02);
+      padding: 18px 0;
+      overflow: hidden;
+      position: relative;
+      z-index: 2;
+    }
+    .marquee-track {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      white-space: nowrap;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.85rem;
+      letter-spacing: 0.16em;
+      color: #d0d0e6;
+      animation: marquee 28s linear infinite;
+      width: max-content;
+    }
+    .marquee:hover .marquee-track { animation-play-state: paused; }
+    .marquee .star { color: var(--pink); font-size: 1rem; }
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    /* Sections */
+    .section {
+      padding: 110px 0;
+      position: relative;
+    }
+    .section-alt {
+      background: linear-gradient(180deg, rgba(255,255,255,0.015), rgba(255,255,255,0.0));
+    }
+    .section-head { margin-bottom: 48px; max-width: 760px; }
+    .section-tag {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.8rem;
+      color: var(--pink);
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+    .section-title {
+      font-size: clamp(2rem, 5vw, 3.6rem);
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+      margin-bottom: 16px;
+    }
+    .section-title .stroke {
+      color: transparent;
+      -webkit-text-stroke: 1px #bdb8ae;
+      text-stroke: 1px #bdb8ae;
+    }
+    .section-lead {
+      color: var(--muted);
+      font-size: 1.05rem;
+      line-height: 1.8;
+      max-width: 640px;
+    }
+
+    /* About */
+    .about-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      gap: 40px;
+      align-items: start;
+    }
+    .about-text p {
+      color: #d6d6e8;
+      line-height: 1.9;
+      margin-bottom: 18px;
+      font-size: 1.02rem;
+    }
+    .about-text .big {
+      font-size: 1.25rem;
+      color: var(--ink);
+      line-height: 1.8;
+    }
+    .about-text .hl { color: var(--cyan); font-weight: 700; }
+    .about-text code {
+      font-family: 'IBM Plex Mono', monospace;
+      background: rgba(255,255,255,0.08);
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 0.9em;
+      color: var(--lime);
+    }
+    .about-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 26px;
+    }
+    .pill {
+      padding: 10px 16px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid var(--stroke);
+      border-radius: 999px;
+      font-size: 0.86rem;
+      color: #e6e6f4;
+    }
+
+    /* Terminal */
+    .terminal {
+      background: #141422;
+      border: 1px solid var(--stroke);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 24px 70px rgba(0,0,0,0.35);
+      transform: rotate(-1.5deg);
+      transition: transform .3s;
+    }
+    .terminal:hover { transform: rotate(0deg) translateY(-4px); }
+    .terminal-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 16px;
+      background: rgba(255,255,255,0.04);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+    .terminal-bar .dot { width: 12px; height: 12px; border-radius: 50%; }
+    .terminal-bar .red { background: #c9a9a2; }
+    .terminal-bar .yellow { background: #d6c79a; }
+    .terminal-bar .green { background: #9aaa92; }
+    .terminal-title {
+      margin-left: 10px;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+    .terminal-body {
+      padding: 24px;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.84rem;
+      line-height: 1.9;
+      color: #d8d8ea;
+      overflow-x: auto;
+    }
+    .terminal-body .prompt { color: var(--lime); margin-right: 8px; }
+    .terminal-body .json { margin: 10px 0 16px; white-space: pre-wrap; color: #cfd0ea; }
+    .jk { color: #b8c7cf; }
+    .js { color: #d8c9a8; }
+    .caret-block {
+      display: inline-block;
+      width: 9px; height: 1.1em;
+      background: var(--lime);
+      vertical-align: text-bottom;
+      animation: blink 0.9s steps(1) infinite;
+    }
+  </style>
+  <style>
+    /* Skills */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+    }
+    .skill-group {
+      background: var(--card);
+      border: 1px solid var(--stroke);
+      border-radius: 22px;
+      padding: 28px;
+      backdrop-filter: blur(6px);
+      transition: transform .3s, border-color .3s, box-shadow .3s;
+    }
+    .skill-group:hover {
+      transform: translateY(-8px);
+      border-color: rgba(174,184,177,0.35);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.25);
+    }
+    .skill-group-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+    .skill-icon { font-size: 1.6rem; }
+    .skill-group h3 { font-size: 1.3rem; letter-spacing: -0.01em; }
+    .skill-note {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-bottom: 20px;
+      line-height: 1.6;
+      min-height: 2.8em;
+    }
+    .tags { display: flex; flex-wrap: wrap; gap: 10px; }
+    .tag {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.74rem;
+      padding: 9px 12px;
+      border-radius: 10px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.08);
+      color: #e2e2f2;
+      transition: all .2s;
+    }
+    .tag:hover {
+      background: rgba(174,184,177,0.12);
+      border-color: rgba(174,184,177,0.4);
+      color: var(--cyan);
+      transform: translateY(-3px) rotate(-2deg);
+    }
+    .skills-foot {
+      margin-top: 28px;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.78rem;
+      color: #8e8ea8;
+    }
+
+    /* Projects */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+    }
+    .project-card {
+      background: linear-gradient(180deg, rgba(255,255,255,0.07), rgba(255,255,255,0.03));
+      border: 1px solid var(--stroke);
+      border-radius: 24px;
+      padding: 28px;
+      min-height: 280px;
+      display: flex;
+      flex-direction: column;
+      transition: transform .35s, border-color .35s, box-shadow .35s;
+      position: relative;
+      overflow: hidden;
+    }
+    .project-card::before {
+      content: '';
+      position: absolute;
+      top: -40%; left: -20%;
+      width: 200px; height: 200px;
+      background: radial-gradient(circle, rgba(216,199,168,0.18), transparent 70%);
+      opacity: 0;
+      transition: opacity .35s;
+      pointer-events: none;
+    }
+    .project-card:hover {
+      transform: translateY(-10px) rotate(-0.5deg);
+      border-color: rgba(216,199,168,0.35);
+      box-shadow: 0 24px 60px rgba(0,0,0,0.3);
+    }
+    .project-card:hover::before { opacity: 1; }
+    .project-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 24px;
+    }
+    .project-num {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.75rem;
+      color: var(--muted);
+      letter-spacing: 0.1em;
+    }
+    .project-arrow {
+      width: 38px; height: 38px;
+      border-radius: 50%;
+      border: 1px solid var(--stroke);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem;
+      color: var(--muted);
+      transition: all .25s;
+    }
+    .project-card:hover .project-arrow {
+      background: var(--pink);
+      color: #0a0a12;
+      border-color: var(--pink);
+      transform: rotate(15deg);
+    }
+    .project-emoji { font-size: 2.2rem; margin-bottom: 16px; }
+    .project-card h3 {
+      font-size: 1.5rem;
+      margin-bottom: 12px;
+      letter-spacing: -0.02em;
+    }
+    .project-card p {
+      color: #cfcfe2;
+      line-height: 1.75;
+      font-size: 0.95rem;
+      margin-bottom: 20px;
+      flex-grow: 1;
+    }
+    .project-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .project-tags span {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.68rem;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(174,184,177,0.08);
+      color: #cfd8d2;
+      border: 1px solid rgba(174,184,177,0.16);
+    }
+    .projects-note {
+      margin-top: 32px;
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+    .inline-link {
+      color: var(--cyan);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    /* Fun banner */
+    .fun-banner {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 24px;
+      padding: 10px 0;
+    }
+    .fun-item {
+      text-align: center;
+      padding: 24px 10px;
+    }
+    .fun-num {
+      font-size: clamp(2.4rem, 5vw, 3.8rem);
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: -0.03em;
+      color: #e7e1d6;
+    }
+    .fun-suffix {
+      font-size: clamp(1.4rem, 3vw, 2rem);
+      font-weight: 700;
+      color: #bfb7a8;
+      margin-left: 2px;
+    }
+    .fun-item p {
+      margin-top: 12px;
+      color: var(--muted);
+      font-size: 0.9rem;
+      line-height: 1.5;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.75rem;
+      letter-spacing: 0.02em;
+    }
+  </style>
+  <style>
+    /* Contact */
+    .contact-card {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
+      gap: 32px;
+      background: linear-gradient(135deg, rgba(255,255,255,0.05), rgba(255,255,255,0.02));
+      border: 1px solid var(--stroke);
+      border-radius: 28px;
+      padding: 36px;
+      align-items: stretch;
+    }
+    .contact-big {
+      font-size: 1.8rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      letter-spacing: -0.02em;
+    }
+    .contact-big .hand { display: inline-block; animation: point 1s ease-in-out infinite; }
+    @keyframes point {
+      0%,100% { transform: translateY(0); }
+      50% { transform: translateY(6px); }
+    }
+    .contact-sub {
+      color: var(--muted);
+      line-height: 1.8;
+      margin-bottom: 28px;
+      max-width: 420px;
+    }
+    .contact-links { display: flex; flex-direction: column; gap: 14px; }
+    .contact-link {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 16px 18px;
+      background: rgba(10,10,18,0.45);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 16px;
+      transition: all .25s;
+    }
+    .contact-link:hover {
+      transform: translateX(6px);
+      border-color: rgba(174,184,177,0.4);
+      background: rgba(174,184,177,0.06);
+    }
+    .contact-link-icon {
+      width: 44px; height: 44px;
+      border-radius: 12px;
+      background: rgba(255,255,255,0.06);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem;
+      color: var(--cyan);
+      flex-shrink: 0;
+    }
+    .contact-link-text { display: flex; flex-direction: column; min-width: 0; }
+    .cl-label {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.68rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      margin-bottom: 4px;
+    }
+    .cl-value { font-size: 0.96rem; color: var(--ink); word-break: break-word; }
+    .cl-arrow { margin-left: auto; color: var(--muted); transition: transform .25s; }
+    .contact-link:hover .cl-arrow { transform: translateX(4px); color: var(--cyan); }
+
+    .contact-right { display: flex; }
+    .big-copy-btn {
+      width: 100%;
+      min-height: 220px;
+      border-radius: 22px;
+      border: 1px dashed rgba(255,255,255,0.25);
+      background: rgba(10,10,18,0.35);
+      color: var(--ink);
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+      gap: 10px;
+      cursor: pointer;
+      transition: all .25s;
+      text-align: left;
+      font-family: inherit;
+    }
+    .big-copy-btn:hover {
+      transform: translateY(-4px) rotate(-0.5deg);
+      border-color: var(--pink);
+      background: rgba(200,183,154,0.08);
+    }
+    .big-copy-label {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.75rem;
+      color: var(--pink);
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+    }
+    .big-copy-value {
+      font-size: clamp(1.2rem, 2.8vw, 1.9rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      word-break: break-word;
+    }
+    .big-copy-hint {
+      color: var(--muted);
+      font-size: 0.88rem;
+      margin-top: 8px;
+    }
+
+    /* Footer */
+    .footer {
+      padding: 28px 0 50px;
+      border-top: 1px solid rgba(255,255,255,0.06);
+      color: var(--muted);
+      font-size: 0.86rem;
+    }
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .footer .tiny { color: #7f7f98; }
+
+    /* Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity .8s ease, transform .8s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsive */
+    @media (max-width: 980px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .hero-side { justify-self: start; text-align: left; }
+      .about-grid { grid-template-columns: 1fr; }
+      .skills-grid { grid-template-columns: 1fr; }
+      .projects-grid { grid-template-columns: 1fr; }
+      .contact-card { grid-template-columns: 1fr; }
+      .fun-banner { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .scroll-hint { display: none; }
+    }
+    @media (max-width: 760px) {
+      .menu-btn { display: inline-flex; align-items: center; justify-content: center; }
+      .nav-links {
+        position: absolute;
+        top: calc(100% + 10px);
+        left: 24px; right: 24px;
+        background: rgba(18,18,31,0.96);
+        border: 1px solid var(--stroke);
+        border-radius: 16px;
+        padding: 18px;
+        flex-direction: column;
+        gap: 14px;
+        display: none;
+        backdrop-filter: blur(10px);
+      }
+      .nav-links.open { display: flex; }
+      .nav-cta { display: none; }
+      .hero { min-height: auto; padding-top: 130px; }
+      .section { padding: 80px 0; }
+      .terminal { transform: none; }
+      .status-card { transform: none; max-width: 100%; width: 100%; }
+      .contact-card { padding: 24px; }
+    }
+    @media (max-width: 420px) {
+      .fun-banner { grid-template-columns: 1fr 1fr; gap: 8px; }
+      .hero-actions { flex-direction: column; align-items: flex-start; }
+      .btn { width: 100%; justify-content: center; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+  <script type="module">
+    import * as THREE from 'https://unpkg.com/three@0.160.0/build/three.module.js';
+
+    // ==========================
+    // THREE.JS BACKGROUND
+    // ==========================
+    const canvas = document.getElementById('bg-canvas');
+    const scene = new THREE.Scene();
+    scene.fog = new THREE.FogExp2(0x111110, 0.012);
+
+    const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 200);
+    camera.position.set(0, 0, 28);
+
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.setClearColor(0x111110, 1);
+
+    // Lights
+    const ambient = new THREE.AmbientLight(0xffffff, 0.45);
+    scene.add(ambient);
+    const p1 = new THREE.PointLight(0xc8b79a, 2.2, 120);
+    p1.position.set(15, 10, 10);
+    scene.add(p1);
+    const p2 = new THREE.PointLight(0xaeb8b1, 2.0, 120);
+    p2.position.set(-15, -10, 10);
+    scene.add(p2);
+    const p3 = new THREE.PointLight(0xd6cdbf, 1.2, 120);
+    p3.position.set(0, 15, -10);
+    scene.add(p3);
+
+    // Main knot
+    const knotGeo = new THREE.TorusKnotGeometry(6, 1.6, 220, 32);
+    const knotMat = new THREE.MeshStandardMaterial({
+      color: 0x8f8a84,
+      metalness: 0.55,
+      roughness: 0.2,
+      emissive: 0x1e1b17,
+      emissiveIntensity: 0.6,
+      wireframe: false
+    });
+    const knot = new THREE.Mesh(knotGeo, knotMat);
+    knot.position.set(8, 0, -6);
+    scene.add(knot);
+
+    // Wireframe shell
+    const shellGeo = new THREE.IcosahedronGeometry(11, 1);
+    const shellMat = new THREE.MeshBasicMaterial({
+      color: 0xaeb8b1,
+      wireframe: true,
+      transparent: true,
+      opacity: 0.08
+    });
+    const shell = new THREE.Mesh(shellGeo, shellMat);
+    shell.position.copy(knot.position);
+    scene.add(shell);
+
+    // Floating shapes
+    const shapes = [];
+    const geoList = [
+      new THREE.IcosahedronGeometry(1, 0),
+      new THREE.OctahedronGeometry(1, 0),
+      new THREE.TetrahedronGeometry(1, 0),
+      new THREE.TorusGeometry(0.9, 0.35, 16, 32),
+      new THREE.BoxGeometry(1.2, 1.2, 1.2)
+    ];
+    const palette = [0xc8b79a, 0xaeb8b1, 0xd6cdbf, 0x8f8a84, 0xc9bda8];
+    for (let i = 0; i < 28; i++) {
+      const geo = geoList[Math.floor(Math.random() * geoList.length)];
+      const mat = new THREE.MeshStandardMaterial({
+        color: palette[Math.floor(Math.random() * palette.length)],
+        metalness: 0.4,
+        roughness: 0.35,
+        transparent: true,
+        opacity: 0.85
+      });
+      const mesh = new THREE.Mesh(geo, mat);
+      const r = 18 + Math.random() * 26;
+      const theta = Math.random() * Math.PI * 2;
+      const phi = Math.acos(2 * Math.random() - 1);
+      mesh.position.set(
+        Math.sin(phi) * Math.cos(theta) * r * 0.8,
+        (Math.random() - 0.5) * 28,
+        (Math.random() - 0.5) * 26 - 8
+      );
+      const s = 0.5 + Math.random() * 1.4;
+      mesh.scale.setScalar(s);
+      mesh.userData = {
+        rx: (Math.random() - 0.5) * 0.01,
+        ry: (Math.random() - 0.5) * 0.01,
+        rz: (Math.random() - 0.5) * 0.01,
+        baseY: mesh.position.y,
+        floatOffset: Math.random() * Math.PI * 2,
+        floatSpeed: 0.4 + Math.random() * 0.6,
+        floatAmp: 0.4 + Math.random() * 1.2
+      };
+      scene.add(mesh);
+      shapes.push(mesh);
+    }
+
+    // Particles
+    const particleCount = 900;
+    const positions = new Float32Array(particleCount * 3);
+    const colors = new Float32Array(particleCount * 3);
+    const c1 = new THREE.Color(0xc8b79a);
+    const c2 = new THREE.Color(0xaeb8b1);
+    const c3 = new THREE.Color(0xd6cdbf);
+    for (let i = 0; i < particleCount; i++) {
+      const i3 = i * 3;
+      positions[i3] = (Math.random() - 0.5) * 90;
+      positions[i3 + 1] = (Math.random() - 0.5) * 60;
+      positions[i3 + 2] = (Math.random() - 0.5) * 60 - 10;
+      const mix = Math.random();
+      const c = mix < 0.33 ? c1 : mix < 0.66 ? c2 : c3;
+      colors[i3] = c.r;
+      colors[i3 + 1] = c.g;
+      colors[i3 + 2] = c.b;
+    }
+    const particlesGeo = new THREE.BufferGeometry();
+    particlesGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+    particlesGeo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+    const particlesMat = new THREE.PointsMaterial({
+      size: 0.12,
+      vertexColors: true,
+      transparent: true,
+      opacity: 0.85,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false
+    });
+    const particles = new THREE.Points(particlesGeo, particlesMat);
+    scene.add(particles);
+
+    // Mouse parallax
+    let mouseX = 0, mouseY = 0;
+    let targetX = 0, targetY = 0;
+    window.addEventListener('pointermove', (e) => {
+      mouseX = (e.clientX / window.innerWidth) * 2 - 1;
+      mouseY = (e.clientY / window.innerHeight) * 2 - 1;
+    });
+
+    // Scroll influence
+    let scrollY = 0;
+    window.addEventListener('scroll', () => { scrollY = window.scrollY || 0; }, { passive: true });
+
+    // Resize
+    window.addEventListener('resize', () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+
+    // Animate
+    const clock = new THREE.Clock();
+    function animate() {
+      requestAnimationFrame(animate);
+      const t = clock.getElapsedTime();
+
+      targetX += (mouseX - targetX) * 0.03;
+      targetY += (mouseY - targetY) * 0.03;
+
+      knot.rotation.x = t * 0.22 + targetY * 0.4;
+      knot.rotation.y = t * 0.32 + targetX * 0.6;
+      shell.rotation.x = -t * 0.08;
+      shell.rotation.y = t * 0.06;
+      shell.position.y = Math.sin(t * 0.6) * 0.6;
+
+      // responsive layout for knot
+      const isMobile = window.innerWidth < 900;
+      const targetKnotX = isMobile ? 0 : 8;
+      const targetKnotY = isMobile ? 3 : 0;
+      const targetKnotZ = isMobile ? -12 : -6;
+      knot.position.x += (targetKnotX - knot.position.x) * 0.03;
+      knot.position.y += (targetKnotY - knot.position.y) * 0.03 + Math.sin(t * 0.8) * 0.003;
+      knot.position.z += (targetKnotZ - knot.position.z) * 0.03;
+      shell.position.x = knot.position.x;
+      shell.position.z = knot.position.z;
+
+      for (const m of shapes) {
+        m.rotation.x += m.userData.rx;
+        m.rotation.y += m.userData.ry;
+        m.rotation.z += m.userData.rz;
+        m.position.y = m.userData.baseY + Math.sin(t * m.userData.floatSpeed + m.userData.floatOffset) * m.userData.floatAmp;
+      }
+
+      particles.rotation.y = t * 0.015;
+      particles.rotation.x = Math.sin(t * 0.05) * 0.03;
+
+      camera.position.x += (targetX * 2.2 - camera.position.x) * 0.02;
+      camera.position.y += (-targetY * 1.2 - scrollY * 0.0015 - camera.position.y) * 0.02;
+      camera.lookAt(0, 0, -8);
+
+      renderer.render(scene, camera);
+    }
+    animate();
+  </script>
+  <script>
+    // ==========================
+    // UI INTERACTIONS
+    // ==========================
+    const $ = (s, ctx=document) => ctx.querySelector(s);
+    const $$ = (s, ctx=document) => Array.from(ctx.querySelectorAll(s));
+
+    // Cursor
+    const cursor = $('#cursor');
+    const cursorDot = $('#cursorDot');
+    let cx = 0, cy = 0, dx = 0, dy = 0;
+    if (window.matchMedia('(pointer: fine)').matches) {
+      window.addEventListener('pointermove', (e) => {
+        cx = e.clientX; cy = e.clientY;
+        cursorDot.style.left = cx + 'px';
+        cursorDot.style.top = cy + 'px';
+      });
+      function animateCursor() {
+        dx += (cx - dx) * 0.18;
+        dy += (cy - dy) * 0.18;
+        cursor.style.left = dx + 'px';
+        cursor.style.top = dy + 'px';
+        requestAnimationFrame(animateCursor);
+      }
+      animateCursor();
+      const hoverables = () => $$('.hoverable, a, button, .tag, .project-card');
+      function bindHover() {
+        hoverables().forEach(el => {
+          el.addEventListener('mouseenter', () => cursor.classList.add('grow'));
+          el.addEventListener('mouseleave', () => cursor.classList.remove('grow'));
+        });
+      }
+      bindHover();
+    }
+
+    // Header scroll
+    const header = $('#header');
+    function onScroll() {
+      header.classList.toggle('scrolled', window.scrollY > 20);
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+
+    // Mobile menu
+    const menuBtn = $('#menuBtn');
+    const navLinks = $('#navLinks');
+    menuBtn.addEventListener('click', () => {
+      const open = navLinks.classList.toggle('open');
+      menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      menuBtn.textContent = open ? '✕' : '☰';
+    });
+    $$('#navLinks a').forEach(a => a.addEventListener('click', () => {
+      navLinks.classList.remove('open');
+      menuBtn.setAttribute('aria-expanded', 'false');
+      menuBtn.textContent = '☰';
+    }));
+
+    // Typing effect
+    const phrases = [
+      'building frontends that feel alive.',
+      'wrangling backends that behave (usually).',
+      'shipping bugs... I mean features.',
+      'turning "what if?" into "it works!"',
+      'currently accepting snacks as payment.'
+    ];
+    const typedEl = $('#typed');
+    let pi = 0, ci = 0, deleting = false;
+    function typeLoop() {
+      const phrase = phrases[pi];
+      if (!deleting) {
+        typedEl.textContent = phrase.slice(0, ci + 1);
+        ci++;
+        if (ci === phrase.length) {
+          deleting = true;
+          setTimeout(typeLoop, 1700);
+          return;
+        }
+        setTimeout(typeLoop, 38 + Math.random() * 35);
+      } else {
+        typedEl.textContent = phrase.slice(0, ci - 1);
+        ci--;
+        if (ci === 0) {
+          deleting = false;
+          pi = (pi + 1) % phrases.length;
+          setTimeout(typeLoop, 300);
+          return;
+        }
+        setTimeout(typeLoop, 18);
+      }
+    }
+    typeLoop();
+
+    // Mood + fake bug counters (playful)
+    const moods = ['shipping 🚀', 'caffeinated ☕', 'debugging 🐛', 'in the zone 🧠', 'totally fine 🔥'];
+    const moodText = $('#moodText');
+    const bugCount = $('#bugCount');
+    const fixCount = $('#fixCount');
+    let bugs = 0, fixes = 0;
+    function tickBugs() {
+      bugs += Math.floor(Math.random() * 3);
+      // fixes always lag a bit behind for the joke
+      fixes = Math.max(0, bugs - Math.floor(Math.random() * 4) - 1);
+      bugCount.textContent = bugs;
+      fixCount.textContent = fixes;
+      moodText.textContent = moods[Math.floor(Math.random() * moods.length)];
+    }
+    tickBugs();
+    setInterval(tickBugs, 2400);
+
+    // Reveal on scroll
+    const revealEls = $$('.reveal');
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    revealEls.forEach(el => io.observe(el));
+
+    // Counter animation for fun stats
+    const counters = $$('.fun-num[data-target]');
+    const counterIO = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        const el = entry.target;
+        const target = parseInt(el.dataset.target, 10);
+        const duration = 1400;
+        const start = performance.now();
+        function step(now) {
+          const p = Math.min((now - start) / duration, 1);
+          const eased = 1 - Math.pow(1 - p, 3);
+          el.textContent = Math.floor(eased * target);
+          if (p < 1) requestAnimationFrame(step);
+          else el.textContent = target;
+        }
+        requestAnimationFrame(step);
+        counterIO.unobserve(el);
+      });
+    }, { threshold: 0.4 });
+    counters.forEach(c => counterIO.observe(c));
+
+    // Copy email
+    const copyBtn = $('#copyEmailBtn');
+    const copyHint = $('#copyHint');
+    const email = 'hello@xsornz.dev';
+    copyBtn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(email);
+        copyHint.textContent = 'copied! now go say hi ✨';
+        copyBtn.style.borderColor = '#d6cdbf';
+      } catch (e) {
+        // fallback
+        const ta = document.createElement('textarea');
+        ta.value = email;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        ta.remove();
+        copyHint.textContent = 'copied! now go say hi ✨';
+      }
+      setTimeout(() => {
+        copyHint.textContent = 'no carrier pigeons required';
+        copyBtn.style.borderColor = '';
+      }, 2000);
+    });
+
+    // Year
+    $('#year').textContent = new Date().getFullYear();
+
+    // Tiny easter egg: click logo badge
+    const badge = document.querySelector('.logo-badge');
+    let badgeClicks = 0;
+    badge.addEventListener('click', (e) => {
+      e.preventDefault();
+      badgeClicks++;
+      const msgs = ['hey!', 'that tickles', 'stop poking me', 'ok fine you found the secret', '🥚 egg unlocked: you are awesome'];
+      const msg = msgs[Math.min(badgeClicks - 1, msgs.length - 1)];
+      showToast(msg);
+    });
+
+    function showToast(text) {
+      let t = document.querySelector('.toast');
+      if (!t) {
+        t = document.createElement('div');
+        t.className = 'toast';
+        t.style.cssText = 'position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(20px);background:#1e1e30;color:#f4f4fb;padding:14px 22px;border-radius:14px;border:1px solid rgba(255,255,255,0.15);font-family:IBM Plex Mono,monospace;font-size:0.82rem;z-index:99999;opacity:0;transition:all .25s;box-shadow:0 10px 30px rgba(0,0,0,0.4);pointer-events:none;';
+        document.body.appendChild(t);
+      }
+      t.textContent = text;
+      requestAnimationFrame(() => {
+        t.style.opacity = '1';
+        t.style.transform = 'translateX(-50%) translateY(0)';
+      });
+      clearTimeout(t._timer);
+      t._timer = setTimeout(() => {
+        t.style.opacity = '0';
+        t.style.transform = 'translateX(-50%) translateY(20px)';
+      }, 1800);
+    }
+  </script>
+</body>
+</html>
+
