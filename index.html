@@ -849,169 +849,118 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script type="module">
-    import * as THREE from 'https://unpkg.com/three@0.160.0/build/three.module.js';
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+  <script type="module">
+    import * as THREE from 'three';
+    import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 
-    // Background: a friendly yellow duck. Because why not.
+    // Background: free rubber duck model (CC0) by CreativeTrio via poly.pizza
+    // https://poly.pizza/m/oH3dEdlDpB
     const canvas = document.getElementById('bg-canvas');
     const scene = new THREE.Scene();
-    scene.fog = new THREE.FogExp2(0xf5f1e8, 0.016);
+    scene.fog = new THREE.FogExp2(0xf5f1e8, 0.014);
 
     const camera = new THREE.PerspectiveCamera(50, window.innerWidth / window.innerHeight, 0.1, 100);
-    camera.position.set(0, 0.5, 26);
+    camera.position.set(0, 0.4, 14);
 
     const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     renderer.setSize(window.innerWidth, window.innerHeight);
     renderer.setClearColor(0xf5f1e8, 1);
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
 
-    const ambient = new THREE.AmbientLight(0xffffff, 0.85);
+    const ambient = new THREE.AmbientLight(0xffffff, 1.1);
     scene.add(ambient);
-    const key = new THREE.DirectionalLight(0xfff6dd, 1.1);
-    key.position.set(6, 10, 8);
+    const key = new THREE.DirectionalLight(0xfff3d6, 1.8);
+    key.position.set(5, 8, 6);
     scene.add(key);
-    const fill = new THREE.DirectionalLight(0xdfe7e1, 0.45);
-    fill.position.set(-8, 2, 6);
+    const fill = new THREE.DirectionalLight(0xe7efe9, 0.8);
+    fill.position.set(-6, 2, 5);
     scene.add(fill);
-    const rim = new THREE.DirectionalLight(0xf2e6c8, 0.35);
-    rim.position.set(-4, 4, -8);
+    const rim = new THREE.DirectionalLight(0xf2e6c8, 0.6);
+    rim.position.set(-4, 5, -6);
     scene.add(rim);
 
-    const duck = new THREE.Group();
-    scene.add(duck);
+    const duckGroup = new THREE.Group();
+    scene.add(duckGroup);
 
-    const yellow = new THREE.MeshStandardMaterial({ color: 0xf2d45c, roughness: 0.42, metalness: 0.05 });
-    const yellowDark = new THREE.MeshStandardMaterial({ color: 0xe6c24a, roughness: 0.48, metalness: 0.04 });
-    const orange = new THREE.MeshStandardMaterial({ color: 0xe39a4a, roughness: 0.5, metalness: 0.06 });
-    const orangeDark = new THREE.MeshStandardMaterial({ color: 0xd4893f, roughness: 0.55, metalness: 0.05 });
-    const eyeWhite = new THREE.MeshStandardMaterial({ color: 0xf7f4ee, roughness: 0.4 });
-    const eyeDark = new THREE.MeshStandardMaterial({ color: 0x2c2a27, roughness: 0.6 });
-
-    // Body
-    const bodyGeo = new THREE.SphereGeometry(3.2, 32, 24);
-    const body = new THREE.Mesh(bodyGeo, yellow);
-    body.scale.set(1.25, 0.95, 1.05);
-    body.position.set(0, -0.6, 0);
-    duck.add(body);
-
-    // Belly highlight (subtle)
-    const bellyGeo = new THREE.SphereGeometry(2.4, 24, 18);
-    const bellyMat = new THREE.MeshStandardMaterial({ color: 0xf7e07a, roughness: 0.5, metalness: 0.03 });
-    const belly = new THREE.Mesh(bellyGeo, bellyMat);
-    belly.scale.set(1.1, 0.75, 0.9);
-    belly.position.set(0.4, -1.2, 1.0);
-    duck.add(belly);
-
-    // Head
-    const headGeo = new THREE.SphereGeometry(2.0, 32, 24);
-    const head = new THREE.Mesh(headGeo, yellow);
-    head.position.set(-0.2, 2.5, 0.6);
-    duck.add(head);
-
-    // Tail
-    const tailGeo = new THREE.ConeGeometry(1.1, 2.2, 20);
-    const tail = new THREE.Mesh(tailGeo, yellowDark);
-    tail.position.set(3.4, 0.6, -0.2);
-    tail.rotation.z = -1.15;
-    tail.rotation.y = 0.2;
-    duck.add(tail);
-
-    // Beak top
-    const beakTopGeo = new THREE.SphereGeometry(1.1, 24, 16);
-    const beakTop = new THREE.Mesh(beakTopGeo, orange);
-    beakTop.scale.set(1.25, 0.35, 1.0);
-    beakTop.position.set(-2.0, 2.15, 1.6);
-    beakTop.rotation.x = -0.08;
-    duck.add(beakTop);
-
-    // Beak bottom
-    const beakBottomGeo = new THREE.SphereGeometry(0.95, 24, 16);
-    const beakBottom = new THREE.Mesh(beakBottomGeo, orangeDark);
-    beakBottom.scale.set(1.1, 0.25, 0.9);
-    beakBottom.position.set(-1.9, 1.78, 1.55);
-    beakBottom.rotation.x = 0.12;
-    duck.add(beakBottom);
-
-    // Eyes
-    function makeEye(x, y, z) {
-      const g = new THREE.Group();
-      const white = new THREE.Mesh(new THREE.SphereGeometry(0.34, 16, 16), eyeWhite);
-      g.add(white);
-      const pupil = new THREE.Mesh(new THREE.SphereGeometry(0.18, 16, 16), eyeDark);
-      pupil.position.set(-0.1, 0.02, 0.25);
-      g.add(pupil);
-      const sparkle = new THREE.Mesh(new THREE.SphereGeometry(0.05, 10, 10), eyeWhite);
-      sparkle.position.set(-0.16, 0.1, 0.34);
-      g.add(sparkle);
-      g.position.set(x, y, z);
-      return g;
-    }
-    const eyeL = makeEye(-1.05, 2.95, 2.05);
-    const eyeR = makeEye(0.55, 2.95, 2.0);
-    // angle eyes slightly outward
-    eyeL.rotation.y = -0.25;
-    eyeR.rotation.y = 0.35;
-    duck.add(eyeL);
-    duck.add(eyeR);
-
-    // Wings
-    function makeWing(side) {
-      const wingGeo = new THREE.SphereGeometry(1.7, 24, 18);
-      const wing = new THREE.Mesh(wingGeo, yellowDark);
-      wing.scale.set(1.2, 0.45, 0.85);
-      wing.position.set(side * 2.8, -0.2, 0.2);
-      wing.rotation.z = side * 0.35;
-      wing.rotation.x = 0.2;
-      return wing;
-    }
-    const wingL = makeWing(-1);
-    const wingR = makeWing(1);
-    duck.add(wingL);
-    duck.add(wingR);
-
-    // Little tuft
-    const tuftGeo = new THREE.SphereGeometry(0.55, 16, 14);
-    const tuft = new THREE.Mesh(tuftGeo, yellowDark);
-    tuft.scale.set(0.8, 1.2, 0.8);
-    tuft.position.set(0.35, 4.35, 0.55);
-    tuft.rotation.z = 0.35;
-    duck.add(tuft);
-
-    // Ground shadow (soft ellipse)
-    const shadowGeo = new THREE.CircleGeometry(3.6, 48);
+    // Soft shadow under duck
+    const shadowGeo = new THREE.CircleGeometry(1.6, 48);
     const shadowMat = new THREE.MeshBasicMaterial({ color: 0xb9b2a6, transparent: true, opacity: 0.22 });
     const shadow = new THREE.Mesh(shadowGeo, shadowMat);
     shadow.rotation.x = -Math.PI / 2;
-    shadow.position.set(0.2, -3.7, 0);
-    shadow.scale.set(1.3, 1, 1);
+    shadow.position.set(0, -1.55, 0);
     scene.add(shadow);
 
-    // Sparse floating specks (keep subtle background life)
-    const dotCount = 160;
+    // Subtle specks
+    const dotCount = 140;
     const dotPos = new Float32Array(dotCount * 3);
     for (let i = 0; i < dotCount; i++) {
-      dotPos[i * 3] = (Math.random() - 0.5) * 70;
-      dotPos[i * 3 + 1] = (Math.random() - 0.5) * 40;
-      dotPos[i * 3 + 2] = (Math.random() - 0.5) * 30 - 10;
+      dotPos[i * 3] = (Math.random() - 0.5) * 50;
+      dotPos[i * 3 + 1] = (Math.random() - 0.5) * 30;
+      dotPos[i * 3 + 2] = (Math.random() - 0.5) * 20 - 8;
     }
     const dotsGeo = new THREE.BufferGeometry();
     dotsGeo.setAttribute('position', new THREE.BufferAttribute(dotPos, 3));
-    const dotsMat = new THREE.PointsMaterial({ color: 0xcfc6b8, size: 0.06, transparent: true, opacity: 0.55 });
+    const dotsMat = new THREE.PointsMaterial({ color: 0xcfc6b8, size: 0.05, transparent: true, opacity: 0.5 });
     const dots = new THREE.Points(dotsGeo, dotsMat);
     scene.add(dots);
 
-    // Layout
+    let duck = null;
+    const base = { y: 0 };
+
     function layoutScene() {
       const mobile = window.innerWidth < 980;
-      duck.position.x = mobile ? 2.5 : 7.2;
-      duck.position.y = mobile ? 1.2 : -0.4;
-      duck.position.z = mobile ? -8 : -4;
-      duck.scale.setScalar(mobile ? 0.72 : 1);
-      shadow.position.x = duck.position.x + 0.2;
-      shadow.position.z = duck.position.z;
-      shadow.position.y = mobile ? -2.2 : -3.9;
-      shadow.scale.set(mobile ? 0.9 : 1.3, 1, mobile ? 0.9 : 1);
+      duckGroup.position.x = mobile ? 1.6 : 4.8;
+      duckGroup.position.y = mobile ? 0.2 : -0.8;
+      duckGroup.position.z = mobile ? -4 : -2;
+      base.y = duckGroup.position.y;
+      if (duck && duck.userData.normScale) {
+        const s = (mobile ? 1.0 : 1.35);
+        duck.scale.setScalar(duck.userData.normScale * s);
+      }
+      shadow.position.x = duckGroup.position.x + 0.1;
+      shadow.position.z = duckGroup.position.z;
+      shadow.position.y = mobile ? -1.2 : -2.1;
+      shadow.scale.set(mobile ? 1.0 : 1.35, mobile ? 1.0 : 1.35, 1);
     }
+
+    // Load the duck model
+    const loader = new GLTFLoader();
+    loader.load(
+      './duck.glb',
+      (gltf) => {
+        duck = gltf.scene;
+        // center/normalize
+        const box = new THREE.Box3().setFromObject(duck);
+        const size = new THREE.Vector3();
+        const center = new THREE.Vector3();
+        box.getSize(size);
+        box.getCenter(center);
+        duck.position.sub(center);
+        // sit on ground
+        const box2 = new THREE.Box3().setFromObject(duck);
+        duck.position.y -= box2.min.y;
+        // normalize size
+        const maxDim = Math.max(size.x, size.y, size.z);
+        const target = 2.2;
+        duck.userData.normScale = target / maxDim;
+        duckGroup.add(duck);
+        layoutScene();
+      },
+      undefined,
+      (err) => {
+        console.warn('Duck model failed to load.', err);
+      }
+    );
+
     layoutScene();
 
     // Interaction
@@ -1041,27 +990,21 @@
       ty += (my - ty) * 0.03;
 
       const speed = reduceMotion ? 0.05 : 1;
-      // Gentle bob + look toward pointer
-      duck.position.y += ((window.innerWidth < 980 ? 1.2 : -0.4) + Math.sin(t * 0.9 * speed) * 0.28 - duck.position.y) * 0.04;
-      duck.rotation.y = -0.45 + tx * 0.55 + Math.sin(t * 0.35 * speed) * 0.06;
-      duck.rotation.x = ty * 0.12 + Math.sin(t * 0.7 * speed) * 0.02;
-      duck.rotation.z = Math.sin(t * 0.6 * speed) * 0.03 - tx * 0.04;
+      const bob = Math.sin(t * 0.9 * speed) * 0.12;
 
-      // Tiny wing flap
-      const flap = Math.sin(t * 1.8 * speed) * 0.06;
-      wingL.rotation.z = 0.35 + flap;
-      wingR.rotation.z = -0.35 - flap;
+      duckGroup.rotation.y = -0.45 + tx * 0.55 + Math.sin(t * 0.35 * speed) * 0.05;
+      duckGroup.rotation.x = ty * 0.10 + Math.sin(t * 0.7 * speed) * 0.015;
+      duckGroup.rotation.z = Math.sin(t * 0.6 * speed) * 0.025 - tx * 0.03;
+      duckGroup.position.y = base.y + bob;
 
-      // Keep shadow under duck
-      shadow.position.x = duck.position.x + 0.2;
-      shadow.position.z = duck.position.z;
-      const bob = Math.sin(t * 0.9 * speed) * 0.28;
-      shadow.material.opacity = 0.22 - (bob + 0.28) * 0.05;
+      shadow.position.x = duckGroup.position.x + 0.1;
+      shadow.position.z = duckGroup.position.z;
+      shadow.material.opacity = 0.22 - (bob + 0.12) * 0.18;
 
       dots.rotation.y = t * 0.006 * speed;
-      camera.position.x += (tx * 0.8 - camera.position.x) * 0.02;
-      camera.position.y += (-ty * 0.4 - scrollY * 0.0006 - camera.position.y) * 0.02;
-      camera.lookAt(0, 0, -5);
+      camera.position.x += (tx * 0.6 - camera.position.x) * 0.02;
+      camera.position.y += (-ty * 0.3 - scrollY * 0.0005 - camera.position.y) * 0.02;
+      camera.lookAt(0, 0, -4);
 
       renderer.render(scene, camera);
     }
